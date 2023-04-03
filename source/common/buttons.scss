@@ -78,7 +78,7 @@ $_default_button_c: $button_bg;
     @include _shadows(shadow(normal));
     
 	}
-	@else if $t==hover or $t==hover-alt or $t==undecorated-hover  {
+	@else if $t==hover or $t==hover-alt or $t==undecorated-hover or $t==osd-hover {
 	//
 	// hovered button
 	//
@@ -87,7 +87,7 @@ $_default_button_c: $button_bg;
 
 	
   	
-  	@else if ($t==active)  {
+  	@else if $t==active or $t==osd-active {
 	  //
 	  // pushed button
 	  //
@@ -129,7 +129,7 @@ $_default_button_c: $button_bg;
 	}
 
 	
-	 @else if $t==insensitive {
+	 @else if $t==insensitive or $t==osd-insensitive {
   //
   // insensitive button
   //

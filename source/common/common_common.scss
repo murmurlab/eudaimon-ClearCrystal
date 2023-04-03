@@ -66,16 +66,16 @@ $menu_radius: 5px;
 
   @at-root %nobg_selected_items, & {
     color: $selected_fg_color;
-
+    //background-color: $selected_bg_color;
     @at-root %selected_items_disabled,
-    &:disabled { color: mix($selected_fg_color, $selected_bg_color, 50%); }
+    &:disabled { color: $insensitive_fg_color;} //mix($selected_fg_color, $selected_bg_color, 50%); }
 
     @at-root %selected_items_backdrop,
     &:backdrop {
-      color: $backdrop_selected_fg_color;
-      background-color: $backdrop_selected_bg_color;
+    //  color: $backdrop_selected_fg_color;
+    //  background-color: $backdrop_selected_bg_color;
 
-      &:disabled { color: mix($backdrop_selected_fg_color, $selected_bg_color, 30%); }
+    //  &:disabled { color: mix($backdrop_selected_fg_color, $selected_bg_color, 30%); }
     }
   }
 }
@@ -126,3 +126,18 @@ $button_shadow_pressed: inset 0 1px 2px transparentize($shadow_hard_color, 0.6);
   background-size: 0.7rem;
 }
 
+@mixin headerbar_fill($c:$headerbar_bg_color, $ov: none) {
+  //
+  // headerbar fill
+  //
+  // $c:  base color
+  // $ov: a background layer for background shorthand (hence no commas!)
+  //
+    $gradient: image($c); //linear-gradient(to top, darken($c, 2%), lighten($c, 1%));
+  
+    //@if $variant == 'dark' { $gradient: linear-gradient(to top, lighten($c, 4%), lighten($c, 6%)); }
+  
+    @if $ov != none { background: $c $ov, $gradient; }
+    @else { background: $c $gradient; }
+  
+  }

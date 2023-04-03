@@ -52,6 +52,9 @@ image:disabled {
       border-radius: 3px;
     }
   }
+  & > :selected { //this is weirdly needed for nemo when renaming files, there's probably a better solution
+    background-color: $selected_bg_color;
+  }
 }
 
 textview {
@@ -61,7 +64,7 @@ textview {
     background-color: transparent;
 
     > selection {
-      background-color: $backdrop_selected_bg_color;
+      background-color: $selected_text_bg_color;
 
       &:focus-within {
          background-color: $selected_text_bg_color;
@@ -463,21 +466,16 @@ editablelabel > stack > text {
   @include entry(normal);
 }
 
-/***********
- * Buttons *
- ***********/
+
+/******************************************************
+ * Buttons                                            * 
+ ******************************************************/
 // stuff for .needs-attention
 //$_dot_color: $warning_color; //if($variant=='light', $selected_bg_color, lighten($selected_bg_color,15%));
 @keyframes needs_attention {
   from { background-image: radial-gradient(farthest-side, $_dot_color 0%, transparentize($_dot_color, 1) 0%); }
   to { background-image: radial-gradient(farthest-side, $_dot_color 95%, transparentize($_dot_color, 1)); }
 }
-
-
-/******************************************************
- * Buttons                                            * 
- ******************************************************/
-
 
 %button,
 button {
@@ -539,13 +537,14 @@ button {
     }
 
     @at-root %button_basic_flat,
-    &.flat:not(:hover):not(:active):not(:checked):not(:disabled) {
+    &.flat:not(:hover):not(:active):not(:checked){
       @include button(undecorated);
       // to avoid adjacent buttons borders clashing when transitioning, the transition on the normal state is set
       // to none, while it's added back in the hover state, so the button decoration will fade in on hover, but
       // it won't fade out when the pointer leave the button allocation area. To make the transition more evident
       // in this case the duration is increased.
       transition: none;
+      &:disabled { background-color: $insensitive_bg_color;}
 
       //&:hover {
       //  @include button(undecorated-hover);
@@ -601,17 +600,17 @@ button {
 
   @at-root %button_selected, & {
     row:selected & {
-      @if $variant == 'light' { border-color: $selected_borders_color; }
+      //@if $variant == 'light' { border-color: $selected_borders_color; }
     }
 
     @at-root %button_selected_flat, &.flat {
       row:selected & {
-        &:not(:active):not(:checked):not(:hover):not(disabled) {
-          color: $selected_fg_color;
-          border-color: transparent;
+        //&:not(:active):not(:checked):not(:hover):not(disabled) {
+        //  color: $selected_fg_color;
+        //  border-color: transparent;
 
-          &:backdrop { color: if($variant=='light', $backdrop_base_color, $backdrop_fg_color); }
-        }
+          //&:backdrop { color: if($variant=='light', $backdrop_base_color, $backdrop_fg_color); }
+        //}
       }
     }
   }
@@ -1442,11 +1441,13 @@ windowcontrols {
     &.start:dir(ltr),
     &.end:dir(rtl) {
       margin-right: 7px;
+      //margin-left: 5px;
     }
 
     &.start:dir(rtl),
     &.end:dir(ltr) {
       margin-left: 7px;
+      //margin-right: 5px;
     }
   }
 
@@ -1457,13 +1458,14 @@ windowcontrols {
 
 
     //border-radius: 9999px;
-    padding: 6px;
-    margin: 0 2px;
+    padding-right: 6px;
+    padding-left: 6px;
+    //margin: 0 2px;
     min-width: 0;
-    min-height: 0;
+    //min-height: 0;
     @include button(normal, $titlebar_active_bg, white);
-    text-shadow: 0 0 2px #303030;
-    -gtk-icon-shadow: 0 0 2px #303030;
+    //text-shadow: 0 0 2px #303030;
+    //-gtk-icon-shadow: 0 0 2px #303030;
     &:hover {
       //special case hover colors inside a headerbar
      @include button(hover, $titlebar_active_bg, white);//;button(undecorated-hover,$c:darken($headerbar_bg_color,6%));
@@ -1474,8 +1476,8 @@ windowcontrols {
     &:backdrop {
       @include button(normal, $titlebar_backdrop_bg, white);
       background-image: none;
-      text-shadow: 0 0 2px #303030;
-      -gtk-icon-shadow: 0 0 2px #303030;
+      //text-shadow: 0 0 2px #303030;
+      //-gtk-icon-shadow: 0 0 2px #303030;
       &:hover {@include button(hover, $titlebar_backdrop_bg, white);}
       &:active  {@include button(active, $titlebar_backdrop_bg, white);}
     }
@@ -1483,13 +1485,13 @@ windowcontrols {
       //background-color: $error_color; color: white;
       padding-right: 12px;
       padding-left: 12px;
-      text-shadow: 0 0 2px #303030;
-      -gtk-icon-shadow: 0 0 2px #303030;
+      //text-shadow: 0 0 2px #303030;
+      //-gtk-icon-shadow: 0 0 2px #303030;
       &:not(:backdrop) {
         $close_button_bg: desaturate(darken($error_color,15%),15%);
-        @include button(normal, $close_button_bg, white, none, radial-gradient(circle at bottom, rgba(255, 255, 0, 0.5), rgba(255, 255, 0, 0)));
-        text-shadow: 0 0 2px #303030;
-        -gtk-icon-shadow: 0 0 2px #303030;
+        @include button(normal, $close_button_bg);//, white, none, radial-gradient(circle at bottom, rgba(255, 255, 0, 0.5), rgba(255, 255, 0, 0)));
+        //text-shadow: 0 0 2px #303030;
+        //-gtk-icon-shadow: 0 0 2px #303030;
         &:hover {@include button(hover,  $close_button_bg);}
         &:active  {@include button(active,  $close_button_bg);}
       }
@@ -1502,7 +1504,8 @@ windowcontrols {
  * Header bars *
  ***************/
 %titlebar,
-headerbar {
+headerbar,
+windowhandle {
   padding: 0 6px;
   min-height: 46px;
   border-width: 0 0 1px;
@@ -3550,7 +3553,7 @@ colorswatch {
     }
 
     &.activatable:hover > overlay {
-      border-color: if($variant == 'light', transparentize(black, 0.2), $borders_color);
+      //border-color: if($variant == 'light', transparentize(black, 0.2), $borders_color);
     }
   }
 
@@ -3560,7 +3563,7 @@ colorswatch {
     }
 
     &.activatable:hover > overlay {
-      border-color: if($variant == 'light', transparentize(black, 0.5), $borders_color);
+      //border-color: if($variant == 'light', transparentize(black, 0.5), $borders_color);
     }
   }
 
@@ -3585,8 +3588,9 @@ colorswatch {
   }
 
   &.activatable:hover > overlay {
-    box-shadow: inset 0 1px transparentize(white, 0.6),
-                inset 0 -1px transparentize(black, 0.8);
+    //box-shadow: inset 0 1px transparentize(white, 0.6),
+    //            inset 0 -1px transparentize(black, 0.8);
+    @include button(hover);
   }
 
   &#add-color-button {
@@ -3605,10 +3609,11 @@ colorswatch {
 
   &:disabled {
     opacity: 0.5;
-
+    background-color: $insensitive_bg_color;
+    color: $insensitive_fg_color;
     > overlay {
-      border-color: transparentize(black, 0.4);
-      box-shadow: none;
+      //border-color: transparentize(black, 0.4);
+      //box-shadow: none;
     }
   }
 
