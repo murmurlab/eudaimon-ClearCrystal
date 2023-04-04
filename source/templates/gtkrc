@@ -93,8 +93,8 @@ style "default" {
 		toolbarstyle = 1
 		animation = FALSE
 		radius = 3.0
-		style = GLOSSY
-
+		#style can also be GLOSSY
+		style = GUMMY
 		# Set a hint to disable backward compatibility fallbacks.
 		hint = "use-hints"
 	}

@@ -1155,21 +1155,19 @@ modelbutton.flat,
   padding-right: 5px;
   border-radius: $button_radius;
   outline-offset: -2px;
+  border: 1px solid transparent;
 
   &:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %undecorated_button;}
 
-  &:hover { background-color: $popover_hover_color; }
+  &:hover { @include button(hover); }
 
   &:selected { @extend %selected_items; }
-
-  &:backdrop,
-  &:backdrop:hover { @extend %undecorated_button; }
 }
 
 modelbutton.flat arrow {
-  background: none;
+  @extend %button;
 
-  &:hover { background: none; }
+  //&:hover { @include button(hover); }
 
   &.left { -gtk-icon-source: -gtk-icontheme("pan-start-symbolic"); }
 
@@ -2159,13 +2157,16 @@ menubar,
 .menubar {
   -GtkWidget-window-dragging: true;
   padding: 0px;
-  box-shadow: inset 0 -1px transparentize(black, 0.9);
+  //box-shadow: inset 0 -1px transparentize(black, 0.9);
 
-  &:backdrop { background-color: $backdrop_bg_color; }
+  //&:backdrop { background-color: $backdrop_bg_color; }
 
   > menuitem {
     min-height: 16px;
     padding: 4px 8px;
+    border: 1px solid transparent;
+    transition: $button_transition;
+
 
     // remove padding and rounding from menubar submenus
     menu {
@@ -2175,15 +2176,10 @@ menubar,
       }
     }
 
-    &:hover { //Seems like it :hover even with keyboard focus
-      box-shadow: inset 0 -3px $selected_bg_color;
-      color: $link_color;
-    }
+    &:hover { @include button(hover); }
+    &:disabled { @include button(insensitive); }
+    &:active {@include button(active);}
 
-    &:disabled {
-      color: $insensitive_fg_color;
-      box-shadow: none;
-    }
   }
 
   // remove padding and rounding from menubar submenu decoration
@@ -2201,35 +2197,26 @@ menu,
   padding: 4px 0px;
   background-color: $menu_color;
   border: 1px solid $borders_color; // adds borders in a non composited env
+  transition: $button_transition;
 
   .csd & {
     border: none; // axes borders in a composited env
     border-radius: $menu_radius;
   }
 
-  &:backdrop { background-color: $backdrop_menu_color; }
+  //&:backdrop { background-color: $backdrop_menu_color; }
 
   menuitem {
     min-height: 16px;
     min-width: 40px;
     padding: 4px 6px;
     text-shadow: none;
+    border: 1px solid transparent;
+    transition: $button_transition;
 
-    &:hover {
-      color: $selected_fg_color;
-      background-color: $selected_bg_color;
-    }
-
-    &:disabled {
-      color: $insensitive_fg_color;
-      &:backdrop { color: $backdrop_insensitive_color; }
-    }
-
-    &:backdrop,
-    &:backdrop:hover {
-      color: $backdrop_fg_color;
-      background-color: transparent;
-    }
+    &:hover { @include button(hover); }
+    &:disabled { @include button(insensitive); }
+    &:active {@include button(active);}
 
     // submenu indicators
     arrow {
@@ -2254,7 +2241,6 @@ menu,
 
   // overflow arrows
   > arrow {
-    @include button(undecorated);
 
     min-height: 16px;
     min-width: 16px;
@@ -2277,16 +2263,6 @@ menu,
       border-bottom-right-radius: $menu_radius;
       border-bottom-left-radius: $menu_radius;
       -gtk-icon-source: -gtk-icontheme('pan-down-symbolic');
-    }
-
-    &:hover { background-color: mix($fg_color, $base_color, 10%); }
-
-    &:backdrop { background-color: $backdrop_menu_color; }
-
-    &:disabled {
-      color: transparent;
-      background-color: transparent;
-      border-color: transparent ;
     }
   }
 }
@@ -2326,11 +2302,7 @@ popover.background {
 
   box-shadow: 0 1px 2px transparentize(black, 0.7);
 
-  &:backdrop {
-    background-color: $backdrop_bg_color;
-    box-shadow: none;
-  }
-
+  
   > list,
   > .view,
   > toolbar {
@@ -3277,34 +3249,8 @@ list {
   row { padding: 2px; }
 }
 
-row {
-  transition: all 150ms $ease-out-quad;
+@import '../common/row.scss';
 
-  &:hover { transition: none; }
-
-  &:backdrop { transition: $backdrop_transition; }
-
-  &.activatable {
-    &.has-open-popup, // this is for indicathing which row generated a popover see https://bugzilla.gnome.org/show_bug.cgi?id=754411
-
-    &:hover { background-color: if(variant == light, transparentize($fg_color, 0.9), transparentize($fg_color, 0.95)); }
-
-    &:active { box-shadow: inset 0 2px 2px -2px transparentize(black, 0.8); }
-
-    &:backdrop:hover { background-color: transparent; }
-
-    &:selected {
-      &:active { box-shadow: inset 0 2px 3px -1px transparentize(black, 0.5); }
-
-      &.has-open-popup,
-      &:hover { background-color: mix($fg_color, $selected_bg_color, 10%); }
-
-      &:backdrop { background-color: $selected_bg_color; }
-    }
-  }
-
-  &:selected { @extend %selected_items; }
-}
 
 
 /*********************
@@ -3337,15 +3283,14 @@ row {
  *************/
 expander {
   title > arrow {
+    @extend %button;
     min-width: 16px;
     min-height: 16px;
     -gtk-icon-source: -gtk-icontheme('pan-end-symbolic');
     &:dir(rtl) { -gtk-icon-source: -gtk-icontheme('pan-end-symbolic-rtl'); }
 
-    &:hover { color: lighten($fg_color,30%); } //only lightens the arrow
-    &:disabled { color: $insensitive_fg_color; }
-    &:disabled:backdrop { color: $backdrop_insensitive_color; }
-
+    //&:hover { color: lighten($fg_color,30%); } //only lightens the arrow
+    //&:disabled { color: $insensitive_fg_color; }
     &:checked { -gtk-icon-source: -gtk-icontheme('pan-down-symbolic'); }
   }
 }

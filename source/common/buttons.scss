@@ -129,7 +129,7 @@ $_default_button_c: $button_bg;
 	}
 
 	
-	 @else if $t==insensitive or $t==osd-insensitive {
+	 @else if $t==insensitive or $t==osd-insensitive or $t==disabled {
   //
   // insensitive button
   //

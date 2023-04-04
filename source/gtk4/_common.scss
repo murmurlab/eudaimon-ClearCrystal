@@ -508,25 +508,7 @@ button {
     }
 
 
-    // &:backdrop {
-    //   &.flat, & {
-    //     @include button(backdrop);
 
-    //     transition: $backdrop_transition;
-
-    //     &:not(:disabled) { -gtk-icon-filter: none; }
-
-    //     &:active,
-    //     &:checked { @include button(backdrop-active); }
-
-    //     &:disabled {
-    //       @include button(backdrop-insensitive);
-
-    //       &:active,
-    //       &:checked { @include button(backdrop-insensitive-active); }
-    //     }
-    //   }
-    // }
 
     &:disabled {
       @include button(insensitive);
@@ -907,15 +889,15 @@ button {
 
 /* menu buttons */
 modelbutton.flat {
-  min-height: 26px;
+  min-height: 20px;
   padding-left: 5px;
   padding-right: 5px;
   border-radius: $button_radius;
-
+  border: 1px solid transparent;
   &:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %undecorated_button;}
 
   //&:hover { background-color: $menu_selected_color; }
-  &:hover:not(.osd):not(:checked):not(:active):not(:disabled):not(:backdrop) {
+  &:hover {
       @include button(hover);//, $backimage: $_border_bg);
   }
       
@@ -923,18 +905,20 @@ modelbutton.flat {
     @include button(insensitive);//color: $insensitive_fg_color;
   }
 
-  &:selected { @extend %selected_items; }
+  &:selected { @include button(checked); }
 }
 
 modelbutton.flat arrow {
+  &:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %undecorated_button;}
   background: none;
   min-width: 16px;
   min-height: 16px;
+  border: 1px solid transparent;
   opacity: 1; //we don't dim icon
 
   //&:hover { background: none; }
-    &:hover:not(.osd):not(:checked):not(:active):not(:disabled):not(:backdrop) {
-      @include button(hover);//, $backimage: $_border_bg);
+  &:hover {
+    @include button(hover);//, $backimage: $_border_bg);
   }
 
   &.left { -gtk-icon-source: -gtk-icontheme("go-previous-symbolic"); }
@@ -986,9 +970,9 @@ button.color {
 list > row button.image-button:not(.flat) {
   //@extend %undecorated_button;
   //border: 1px solid transparentize($borders_color, .5);
-  //&:hover { @include button(hover); }
-  //&:active,
-  //&:checked { @include button(active); }
+  &:hover { @include button(hover); }
+  &:active{ @include button(active); }
+  &:checked { @include button(checked); }
 
   //@each $b_type, $b_color in (suggested-action, $selected_bg_color),
   //                       (destructive-action, $destructive_color) {
@@ -1967,16 +1951,16 @@ popover.menu {
     padding: 0 $_menu-padding;
 
     button.image-button.model {
-      @include button(undecorated);
+      &:not(:hover):not(:selected):not(:active) {@include button(undecorated);}
 
       min-height: 30px;
       min-width: 30px;
       padding: 0;
-      border: none;
+      //border: none;
       outline: none;
-      transition: none;
+      //transition: none;
 
-      &:selected { background: image($menu_selected_color); }
+      &:selected { @include button(checked); }
     }
   }
 
@@ -1988,8 +1972,9 @@ popover.menu {
 
       padding: 11px;
       &:focus {
-         background-color: $menu_selected_color;
-         border-color: $menu_selected_color;
+         //background-color: $menu_selected_color;
+         //border-color: $menu_selected_color;
+         @include button(hover);
       }
     }
   }
@@ -2043,15 +2028,15 @@ popover.menu {
     min-width: 40px;
     padding: 0 $_menu-padding;
     border-radius: $menu-margin;
+    border: 1px solid transparent;
+    transition: $button_transition;
+    &:hover {@include button(hover);}
 
     &:selected {
-      color: $text-color;
-      background-color: $menu_selected_color;
+      @include button(checked);
     }
-    &:selected:active {
-      //@extend %selected_items;
-      //color: $selected_fg_color;
-      background-color: darken($bg_color,14%); // matching buttons
+    &:active {
+      @include button(active);
     }
   }
 
@@ -2064,20 +2049,19 @@ popover.menu {
 // initial styling for popover menu and bar
 menubar {
   padding: 0px;
-  box-shadow: inset 0 -1px transparentize(black, 0.9);
+  //box-shadow: inset 0 -1px transparentize(black, 0.9);
 
   > item {
     min-height: 16px;
     padding: 4px 8px;
+    border: 1px solid transparent;
 
     &:selected { //Seems like it :hover even with keyboard focus
-      box-shadow: inset 0 -3px $selected_bg_color;
-      color: $link_color;
+      @include button(hover);
     }
 
     &:disabled {
-      color: $insensitive_fg_color;
-      box-shadow: none;
+      @include button(insensitive);
     }
   }
 
@@ -2404,7 +2388,7 @@ treeview.view radio:selected { &:selected, &:focus, & { @extend %radio; }} // Th
 
   &:disabled {
    background-color: $insensitive_bg_color;
-   border-color: $insensitive_borders_color;
+   border-color: mix($insensitive_bg_color, $insensitive_fg_color, 80%);
   }
 
   // ...on selected list rows
@@ -2838,6 +2822,13 @@ actionbar > revealer > box {
 scrolledwindow {
   // This is used when content is touch-dragged past boundaries.
   // draws a box on top of the content, the size changes programmatically.
+
+  //The damned overlay scrollbars shall not appear over content!
+   &>.view {
+    &:dir(ltr) {padding-right: 1em;}
+    &:dir(rtl) {padding-left: 1em;}
+   }
+
   > overshoot {
     &.top {
       @include overshoot(top);
@@ -2909,30 +2900,7 @@ list {
   }
 }
 
-row {
-  @include focus-ring();
-
-  &.activatable {
-    &.has-open-popup, // this is for indicathing which row generated a popover see https://bugzilla.gnome.org/show_bug.cgi?id=754411
-
-    &:hover { background-color: if(variant == light, transparentize($fg_color, 0.9), transparentize($fg_color, 0.95)); }
-
-    &:active { box-shadow: inset 0 2px 2px -2px transparentize(black, 0.8); }
-
-    &:selected {
-      &:active { box-shadow: inset 0 2px 3px -1px transparentize(black, 0.5); }
-
-      &.has-open-popup,
-      &:hover { background-color: mix($fg_color, $selected_bg_color, 10%); }
-    }
-  }
-
-  &:selected {
-    outline-color: $alt_focus_border_color;
-
-    @extend %selected_items;
-  }
-}
+@import '../common/row.scss';
 
 columnview {
   // move padding to child cells
@@ -3227,7 +3195,7 @@ stacksidebar {
   }
   row {
     padding: 10px 4px;
-    @include focus-ring();
+    //@include focus-ring();
 
     > label {
       padding-left: 6px;
@@ -3238,17 +3206,7 @@ stacksidebar {
       @extend %needs_attention;
        background-size: 6px 6px, 0 0;
     }
-    &:selected {
-      background-color: $menu_selected_color;
-      border-radius: $menu_radius;
-      color: $fg_color;
-    }
-    &:selected:hover:dir(ltr), &:selected:hover:dir(rtl) {
-      background-color: darken($menu_selected_color,5%);
-    }
-    &.activatable:active, &.activatable:selected:active {
-      box-shadow: none; // #3413
-    }
+    
   }
 }
 
@@ -3273,22 +3231,7 @@ separator.sidebar {
     padding: 0 8px;
     border-radius: $menu-margin;
     margin: 0 $menu-margin 2px;
-    @include focus-ring($focus-state: 'focus-visible:focus-within');
-    &:hover {
-      background-color: mix($menu_selected_color, $base_color, 50%);
-    }
-
-    &:selected {
-      background-color: $menu_selected_color;
-      color: inherit;
-
-      &:hover {
-        background-color: mix($menu_selected_color, $base_color, 10%);
-      }
-
-    }
-
-    &:disabled { color: $insensitive_fg_color; }
+    
   }
 }
 
