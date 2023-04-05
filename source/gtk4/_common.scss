@@ -290,7 +290,7 @@ entry {
 
     @include entry(normal);
 
-    @include focus-ring($focus-state: 'focus-within');
+    //@include focus-ring($focus-state: 'focus-within');
 
     > image { // icons inside the entry
       &.left { margin-right: 6px; }
@@ -493,7 +493,7 @@ button {
 
     //@include focus-ring();
 
-    &:hover, &:checked:hover, &:active:hover {
+    &:hover, &:checked:hover, &:active:hover, &:focus, &:focus:checked {
       @include button(hover);
       -gtk-icon-filter: brightness(1.2);
     }
@@ -686,10 +686,10 @@ button {
         color: $b_color; //FIXME: does it work on the dark variant?
       }
 
-      &:hover { @include button(hover, $b_color, if(lightness($b_color)>45%, black, white)); }
+      &:hover, &:focus { @include button(hover, $b_color, if(lightness($b_color)>45%, black, white)); }
 
-      &:active,
-      &:checked { @include button(active, $b_color, if(lightness($b_color)>45%, black, white)); }
+      &:active { @include button(active, $b_color, if(lightness($b_color)>45%, black, white)); }
+      &:checked { @include button(checked, $b_color, if(lightness($b_color)>45%, black, white)); }
 
       &.flat {
         &:disabled {
@@ -898,6 +898,7 @@ modelbutton.flat {
 
   //&:hover { background-color: $menu_selected_color; }
   &:hover {
+      @include button(normal);
       @include button(hover);//, $backimage: $_border_bg);
   }
       
@@ -905,7 +906,7 @@ modelbutton.flat {
     @include button(insensitive);//color: $insensitive_fg_color;
   }
 
-  &:selected { @include button(checked); }
+  //&:selected { @include button(checked); }
 }
 
 modelbutton.flat arrow {
@@ -917,10 +918,7 @@ modelbutton.flat arrow {
   opacity: 1; //we don't dim icon
 
   //&:hover { background: none; }
-  &:hover {
-    @include button(hover);//, $backimage: $_border_bg);
-  }
-
+  
   &.left { -gtk-icon-source: -gtk-icontheme("go-previous-symbolic"); }
 
   &.right { -gtk-icon-source: -gtk-icontheme("go-next-symbolic"); }
@@ -1219,8 +1217,8 @@ dropdown > button > box {
   border-spacing: 6px;
 
   > stack > row.activatable:hover {
-    background: none;
-    box-shadow: none;
+    //background: none;
+    //box-shadow: none;
   }
 }
 
@@ -1263,14 +1261,16 @@ combobox {
       > row.activatable {
          padding: 8px;
 
-         &:selected {
+         /*&:selected {
+          @include button(checked);
            &, &:hover {
+            @include button(hover);
              outline-color: $alt_focus_border_color;
              color: $text-color;
              background-color: $menu_selected_color;
              box-shadow: none;
            }
-         }
+         }*/
       }
    }
 
@@ -1466,13 +1466,14 @@ windowcontrols {
       &:active  {@include button(active, $titlebar_backdrop_bg, white);}
     }
     &.close {
+
       //background-color: $error_color; color: white;
       padding-right: 12px;
       padding-left: 12px;
       //text-shadow: 0 0 2px #303030;
       //-gtk-icon-shadow: 0 0 2px #303030;
       &:not(:backdrop) {
-        $close_button_bg: desaturate(darken($error_color,15%),15%);
+        $close_button_bg: desaturate(mix($error_color, $titlebar_active_bg),15%);
         @include button(normal, $close_button_bg);//, white, none, radial-gradient(circle at bottom, rgba(255, 255, 0, 0.5), rgba(255, 255, 0, 0)));
         //text-shadow: 0 0 2px #303030;
         //-gtk-icon-shadow: 0 0 2px #303030;
@@ -1705,18 +1706,13 @@ treeview.view {
 
     &:selected {
       color: mix($selected_fg_color, $selected_bg_color, 40%);
-      &:backdrop { color: mix($backdrop_selected_fg_color, $selected_bg_color, 30%); }
+      //&:backdrop { color: mix($backdrop_selected_fg_color, $selected_bg_color, 30%); }
     }
   }
 
   &.separator {
     min-height: 2px;
     color: $_treeview_borders_color;
-  }
-
-  &:backdrop {
-    border-left-color: $_treeview_backdrop_borders_color;
-    border-top: $_treeview_backdrop_borders_color;
   }
 
   &:drop(active) {
@@ -1773,12 +1769,6 @@ treeview.view {
 
         background-image: image($base_color);
 
-        &:backdrop {
-          @if $variant == 'light' {
-            color: $selected_bg_color;
-          }
-          background-color: $backdrop_base_color;
-        }
       }
     }
   }
@@ -1798,9 +1788,16 @@ treeview.view {
 
   > header {
     > button {
+      @extend %button;
+      border: 1px solid transparent;
+      border-right-color: $borders_color;
+      border-bottom-color: $borders_color;
+      border-radius: 0;
+      padding: 0px 3px;
+      margin: 0px;
       $_column_header_color: mix($fg_color, $base_color, 50%);
 
-      @extend %column_header_button;
+      //@extend %column_header_button;
 
       color: $_column_header_color;
       background-color: $base_color;
@@ -1809,18 +1806,18 @@ treeview.view {
       box-shadow: none;
 
       &:hover {
-        @extend %column_header_button;
+        //@extend %column_header_button;
 
         color: mix($_column_header_color, $fg_color, 50%);
-        box-shadow: none;
-        transition: none; //I shouldn't need this
+        //box-shadow: none;
+        //transition: none; //I shouldn't need this
       }
 
       &:active {
-        @extend %column_header_button;
+        //@extend %column_header_button;
 
         color: $fg_color;
-        transition: none; //I shouldn't need this
+        //transition: none; //I shouldn't need this
       }
       sort-indicator {
         &.ascending {
@@ -2030,14 +2027,18 @@ popover.menu {
     border-radius: $menu-margin;
     border: 1px solid transparent;
     transition: $button_transition;
-    &:hover {@include button(hover);}
+    &:hover {
+      @include button(normal);  
+      @include button(hover);
+    }
 
     &:selected {
-      @include button(checked);
+      //@include button(checked);
     }
     &:active {
       @include button(active);
     }
+
   }
 
   label.title {
@@ -2055,8 +2056,11 @@ menubar {
     min-height: 16px;
     padding: 4px 8px;
     border: 1px solid transparent;
+    border-radius: $button_radius;
 
-    &:selected { //Seems like it :hover even with keyboard focus
+
+    &:selected, &:hover { //Seems like it :hover even with keyboard focus
+      @include button(normal);
       @include button(hover);
     }
 
@@ -2438,7 +2442,7 @@ scale {
   min-width: 10px;
   padding: 12px;
 
-  @include focus-ring("> trough", $offset: 10px);
+  //@include focus-ring("> trough", $offset: 10px);
 
   // those are inside the trough node, I need them to show their own border over the trough one, so negative margin
   > trough {
@@ -2575,7 +2579,7 @@ scale {
     //  indicator { min-height: ($_marks_length - 3px); }
     //}
     &.marks-after {slider{ border-radius: 5px 5px 100% 100%;min-width: 10px; padding: 0; margin-right: 5px; margin-left:5px;}}
-    &.marks-before {slider{ border-radius: 100% 100% 5px 5px;min-width: 10px; padding: 0; margin-right: 5px; margin-left:5px;}}
+    &.marks-before, &.color  {slider{ border-radius: 100% 100% 5px 5px;min-width: 10px; padding: 0; margin-right: 5px; margin-left:5px;}}
 
   }
 
@@ -2601,8 +2605,8 @@ scale {
 
     //  indicator { min-height: ($_marks_length - 3px); }
     //  }
-    &.marks-after {slider{ border-radius: 5px 100% 100% 5px;min-height: 10px;padding: 0;margin-top: 54px; margin-bottom:5px;}}
-    &.marks-before {slider{ border-radius: 100% 5px 5px 100%;min-height: 10px;padding: 0;margin-top: 5px; margin-bottom:5px;}}
+    &.marks-after, &.color:dir(ltr) {slider{ border-radius: 5px 100% 100% 5px;min-height: 10px;padding: 0;margin-top: 54px; margin-bottom:5px;}}
+    &.marks-before, &.color:dir(rtl) {slider{ border-radius: 100% 5px 5px 100%;min-height: 10px;padding: 0;margin-top: 5px; margin-bottom:5px;}}
   }
 
   // *WARNING* scale with marks madness following
@@ -2880,11 +2884,7 @@ list {
   background-color: $base_color;
   border-color: $borders_color;
 
-  &:backdrop {
-    color: $backdrop_text_color;
-    background-color: $backdrop_base_color;
-    border-color: $backdrop_borders_color;
-  }
+
 
   > row { padding: 2px; }
   > row.expander { padding: 0px; }

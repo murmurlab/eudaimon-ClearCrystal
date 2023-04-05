@@ -10,8 +10,8 @@ $selected_bg_color: $selected_bg;
 
 $selected_borders_color: if($variant== 'light', darken($selected_bg_color, 15%), darken($selected_bg_color, 30%));
 
-$borders_color: if($variant == 'light', darken($bg_color, 30%), lighten($bg_color, 10%));
-$alt_borders_color: if($variant == 'light', darken($bg_color, 50%), lighten($bg_color, 18%));
+$borders_color: if($variant == 'light', darken($bg_color, 10%), lighten($bg_color, 10%));
+$alt_borders_color: if($variant == 'light', darken($bg_color, 20%), lighten($bg_color, 18%));
 $borders_edge: if($variant == 'light', transparentize(white, 0.2), transparentize($fg_color, 0.93));
 
 $link_color: $link_fg; //mix($successc, $fg_color, 30%);//if($variant == 'light', darken($selected_bg_color, 10%), lighten($selected_bg_color, 20%));
@@ -70,12 +70,12 @@ $backdrop_dark_fill: mix($backdrop_borders_color, $backdrop_bg_color, 35%);
 //special cased widget colors
 $suggested_bg_color: $successc;
 $suggested_border_color: if($variant == 'light', darken($successc, 20%), lighten($successc, 20%));
-$progress_bg_color: #3ec400;
-$progress_border_color: if($variant == 'light', darken($progress_bg_color, 20%), lighten($progress_bg_color, 20%)) ;
+$progress_bg_color: $selected_bg_color;
+$progress_border_color: if($variant == 'light', darken($progress_bg_color, 5%), lighten($progress_bg_color, 5%)) ;
 $checkradio_bg_color: $selected_bg_color; //if($variant == 'light', $selected_bg_color, lighten($selected_bg_color,10%));
 $checkradio_fg_color: $selected_fg_color;
 $checkradio_borders_color: $selected_fg_color;//if($variant == 'light', darken($checkradio_bg_color,20%), darken($checkradio_bg_color,40%));
-$focus_border_color: if($variant == 'light', transparentize($selected_bg_color, 0.5), transparentize($selected_bg_color, 0.3));
+$focus_border_color: $selected_bg_color;// if($variant == 'light', transparentize($selected_bg_color, 0.5), transparentize($selected_bg_color, 0.3));
 
 $_dot_color: $warning_color;//if($variant=='light', $selected_bg_color, lighten($selected_bg_color,15%));
 

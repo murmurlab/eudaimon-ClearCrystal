@@ -58,6 +58,7 @@
    box-shadow: none;
    background-image: image(transparent);
    color: $tc;
+   border-color: $_border_color;
   }
 
   @if $t==menu-active {

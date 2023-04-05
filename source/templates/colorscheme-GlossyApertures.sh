@@ -1,6 +1,6 @@
 #! /bin/bash
 
-# This file contains a color scheme for GlossyApertures theme
+# This file contains a color scheme for Light Blue scheme
 # To use it, follow these steps:
 #  1. execute ./use_scheme.sh <this_file_name>
 #     (this processes templates to create some files, which are then copyied to their respective source directory) 
@@ -34,7 +34,7 @@ vsuccessc="#13d272"
 
 
 vtitlebar_active_fg=$vselected_fg
-vtitlebar_active_bg=$vselected_bg
+vtitlebar_active_bg="#9bb5d2"
 
 vtitlebar_backdrop_fg=$vwindow_fg
 vtitlebar_backdrop_bg=$vwindow_bg

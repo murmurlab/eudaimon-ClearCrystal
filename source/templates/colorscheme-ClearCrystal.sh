@@ -1,6 +1,6 @@
 #! /bin/bash
 
-# This file contains a color scheme for Skewaita GTK theme
+# This file contains a color scheme for ClearCrystal dark (default)
 # To use it, follow these steps:
 #  1. execute ./use_scheme.sh <this_file_name>
 #     (this processes templates to create some files, which are then copyied to their respective source directory) 

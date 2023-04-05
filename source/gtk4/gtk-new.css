@@ -49,7 +49,7 @@ iconview { transition-property: outline, outline-width, outline-offset, outline-
 
 iconview { outline: 0 solid transparent; outline-offset: 4px; }
 
-iconview:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+iconview:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 iconview:drop(active) { box-shadow: none; }
 
@@ -61,7 +61,7 @@ flowbox > flowboxchild { padding: 3px; transition: outline-width 200ms cubic-bez
 
 flowbox > flowboxchild { outline: 0 solid transparent; outline-offset: 4px; }
 
-flowbox > flowboxchild:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+flowbox > flowboxchild:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 flowbox > flowboxchild:selected { outline-color: rgba(255, 255, 255, 0.3); }
 
@@ -69,7 +69,7 @@ gridview > child { padding: 3px; transition: outline-width 200ms cubic-bezier(0.
 
 gridview > child { outline: 0 solid transparent; outline-offset: 4px; }
 
-gridview > child:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+gridview > child:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 gridview > child:selected { outline-color: rgba(255, 255, 255, 0.3); }
 
@@ -81,7 +81,7 @@ label { transition-property: outline, outline-width, outline-offset, outline-col
 
 label { outline: 0 solid transparent; outline-offset: 4px; }
 
-label:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+label:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 label > selection { background-color: rgba(89, 115, 38, 0.7); color: #d1ff96; }
 
@@ -138,11 +138,7 @@ spinner:checked:disabled { opacity: 0.5; color: #7c675a; }
 .caption { font-weight: 400; font-size: 9pt; }
 
 /**************** Text Entries * */
-spinbutton.vertical > text, spinbutton:not(.vertical), entry { min-height: 32px; padding-left: 1px; padding-right: 1px; border: 1px solid; border-radius: 0px; border-spacing: 6px; transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); color: #EDF0F5; border-color: #575859; background-color: #323232; box-shadow: inset 0px 1px 3px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 0 transparent; transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
-
-spinbutton.vertical > text, spinbutton:not(.vertical), entry { outline: 0 solid transparent; outline-offset: 4px; }
-
-spinbutton.vertical > text:focus-within, spinbutton:focus-within:not(.vertical), entry:focus-within { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+spinbutton.vertical > text, spinbutton:not(.vertical), entry { min-height: 32px; padding-left: 1px; padding-right: 1px; border: 1px solid; border-radius: 0px; border-spacing: 6px; transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); color: #EDF0F5; border-color: #575859; background-color: #323232; box-shadow: inset 0px 1px 3px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 0 transparent; }
 
 spinbutton.vertical > text > image.left, spinbutton:not(.vertical) > image.left, entry > image.left { margin-right: 6px; }
 
@@ -152,7 +148,7 @@ spinbutton.vertical > text > text > block-cursor, spinbutton:not(.vertical) > te
 
 spinbutton.vertical > text.flat, spinbutton.flat:not(.vertical), entry.flat:focus-within, entry.flat:backdrop, entry.flat:disabled, entry.flat { min-height: 0; padding-top: 2px; padding-bottom: 2px; background-color: transparent; border-color: transparent; border-radius: 0; }
 
-spinbutton.vertical > text:focus-within, spinbutton:focus-within:not(.vertical), entry:focus-within { box-shadow: inset 0px 1px 3px 0 rgba(0, 0, 0, 0.4), inset 0 0 1px 1px rgba(102, 153, 0, 0.7); }
+spinbutton.vertical > text:focus-within, spinbutton:focus-within:not(.vertical), entry:focus-within { box-shadow: inset 0px 1px 3px 0 rgba(0, 0, 0, 0.4), inset 0 0 1px 1px #669900; }
 
 spinbutton.vertical > text:focus-within > placeholder, spinbutton:focus-within:not(.vertical) > placeholder, entry:focus-within > placeholder { opacity: 0; /* We hide placeholders on focus */ }
 
@@ -227,15 +223,15 @@ editablelabel > stack > text { color: #EDF0F5; border-color: #575859; background
 @keyframes needs_attention { from { background-image: radial-gradient(farthest-side, #f57900 0%, rgba(245, 121, 0, 0) 0%); }
   to { background-image: radial-gradient(farthest-side, #f57900 95%, rgba(245, 121, 0, 0)); } }
 
-scrollbar > range > trough > slider, windowcontrols button, notebook > header tabs > tab, notebook > header > tabs > arrow, button { min-height: 24px; min-width: 16px; padding: 2px 6px; border: 1px solid; border-radius: 3px; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: 1px; color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+scrollbar > range > trough > slider, windowcontrols button, notebook > header tabs > tab, notebook > header > tabs > arrow, columnview.view > header > button, treeview.view > header > button, button { min-height: 24px; min-width: 16px; padding: 2px 6px; border: 1px solid; border-radius: 3px; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: 1px; color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
-scrollbar > range > trough > slider:hover, notebook > header tabs > tab:hover, notebook > header > tabs > arrow:hover, button:hover, button:checked:hover, button:active:hover { border-color: alpha(#d1ff96,1); -gtk-icon-filter: brightness(1.2); }
+scrollbar > range > trough > slider:hover, scrollbar > range > trough > slider:focus, notebook > header tabs > tab:hover, notebook > header > tabs > arrow:hover, columnview.view > header > button:hover, treeview.view > header > button:hover, notebook > header tabs > tab:focus, notebook > header > tabs > arrow:focus, columnview.view > header > button:focus, treeview.view > header > button:focus, button:hover, button:checked:hover, button:active:hover, button:focus, button:focus:checked { border-color: alpha(#d1ff96,1); -gtk-icon-filter: brightness(1.2); }
 
-scrollbar > range > trough > slider.keyboard-activating, scrollbar > range > trough > slider:active, notebook > header tabs > tab.keyboard-activating, notebook > header > tabs > arrow.keyboard-activating, notebook > header tabs > tab:active, notebook > header > tabs > arrow:active, button.keyboard-activating, button:active, button:checked:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
+scrollbar > range > trough > slider.keyboard-activating, scrollbar > range > trough > slider:active, notebook > header tabs > tab.keyboard-activating, notebook > header > tabs > arrow.keyboard-activating, columnview.view > header > button.keyboard-activating, treeview.view > header > button.keyboard-activating, notebook > header tabs > tab:active, notebook > header > tabs > arrow:active, columnview.view > header > button:active, treeview.view > header > button:active, button.keyboard-activating, button:active, button:checked:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
 
-scrollbar > range > trough > slider:checked, notebook > header tabs > tab:checked, notebook > header > tabs > arrow:checked, button:checked { color: #d1ff96; background-color: #669900; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+scrollbar > range > trough > slider:checked, notebook > header tabs > tab:checked, notebook > header > tabs > arrow:checked, columnview.view > header > button:checked, treeview.view > header > button:checked, button:checked { color: #d1ff96; background-color: #669900; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
-scrollbar > range > trough > slider:disabled, notebook > header tabs > tab:disabled, notebook > header > tabs > arrow:disabled, button:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; -gtk-icon-filter: opacity(0.5); }
+scrollbar > range > trough > slider:disabled, notebook > header tabs > tab:disabled, notebook > header > tabs > arrow:disabled, columnview.view > header > button:disabled, treeview.view > header > button:disabled, button:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; -gtk-icon-filter: opacity(0.5); }
 
 scrollbar > range > trough > slider:disabled:active, scrollbar > range > trough > slider:disabled:checked, notebook > header tabs > tab:disabled:active, notebook > header > tabs > arrow:disabled:active, notebook > header tabs > tab:disabled:checked, notebook > header > tabs > arrow:disabled:checked, button:disabled:active, button:disabled:checked { color: #7c675a; background-color: #4d4c2f; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
 
@@ -243,23 +239,23 @@ button.sidebar-button, .toolbar > button:not(:hover):not(:active):not(:checked):
 
 button.sidebar-button:disabled, .toolbar > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar > :not(.linked) > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar :not(.linked) > menubutton > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar :not(.linked) > scalebutton > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar :not(.linked) > dropdown > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar :not(.linked) > colorbutton > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar :not(.linked) > fontbutton > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar :not(.linked) > appchooserbutton > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), .toolbar :not(.linked) > combobox > box > button:disabled:not(:hover):not(:active):not(:checked):not(:disabled), scrollbar > range > trough > slider.flat:not(:hover):not(:active):not(:checked):disabled, notebook > header tabs > tab.flat:not(:hover):not(:active):not(:checked):disabled, notebook > header > tabs > arrow.flat:not(:hover):not(:active):not(:checked):disabled, button.flat:not(:hover):not(:active):not(:checked):disabled { background-color: #493e37; }
 
-scrollbar > range > trough > slider.image-button, notebook > header tabs > tab.image-button, notebook > header > tabs > arrow.image-button, button.image-button { min-width: 24px; padding-left: 5px; padding-right: 5px; }
+scrollbar > range > trough > slider.image-button, notebook > header tabs > tab.image-button, notebook > header > tabs > arrow.image-button, columnview.view > header > button.image-button, treeview.view > header > button.image-button, button.image-button { min-width: 24px; padding-left: 5px; padding-right: 5px; }
 
-scrollbar > range > trough > slider.text-button, notebook > header tabs > tab.text-button, notebook > header > tabs > arrow.text-button, button.text-button { padding-left: 16px; padding-right: 16px; }
+scrollbar > range > trough > slider.text-button, notebook > header tabs > tab.text-button, notebook > header > tabs > arrow.text-button, columnview.view > header > button.text-button, treeview.view > header > button.text-button, button.text-button { padding-left: 16px; padding-right: 16px; }
 
 scrollbar > range > trough > slider.text-button.image-button, notebook > header tabs > tab.text-button.image-button, notebook > header > tabs > arrow.text-button.image-button, button.text-button.image-button { padding-left: 8px; padding-right: 8px; }
 
 scrollbar > range > trough > slider.text-button.image-button label, notebook > header tabs > tab.text-button.image-button label, notebook > header > tabs > arrow.text-button.image-button label, button.text-button.image-button label { padding-left: 8px; padding-right: 8px; }
 
-scrollbar > range > trough > slider.arrow-button, notebook > header tabs > tab.arrow-button, notebook > header > tabs > arrow.arrow-button, button.arrow-button { padding-left: 10px; padding-right: 10px; }
+scrollbar > range > trough > slider.arrow-button, notebook > header tabs > tab.arrow-button, notebook > header > tabs > arrow.arrow-button, columnview.view > header > button.arrow-button, treeview.view > header > button.arrow-button, button.arrow-button { padding-left: 10px; padding-right: 10px; }
 
-scrollbar > range > trough > slider.arrow-button > box, windowcontrols button.arrow-button > box, notebook > header tabs > tab.arrow-button > box, notebook > header > tabs > arrow.arrow-button > box, button.arrow-button > box { border-spacing: 4px; }
+scrollbar > range > trough > slider.arrow-button > box, windowcontrols button.arrow-button > box, notebook > header tabs > tab.arrow-button > box, notebook > header > tabs > arrow.arrow-button > box, columnview.view > header > button.arrow-button > box, treeview.view > header > button.arrow-button > box, button.arrow-button > box { border-spacing: 4px; }
 
-dropdown:drop(active) button.combo, combobox:drop(active) button.combo, scrollbar > range > trough > slider:drop(active), notebook > header tabs > tab:drop(active), notebook > header > tabs > arrow:drop(active), button:drop(active) { color: #33d17a; border-color: #33d17a; box-shadow: inset 0 0 0 1px #33d17a; }
+dropdown:drop(active) button.combo, combobox:drop(active) button.combo, scrollbar > range > trough > slider:drop(active), notebook > header tabs > tab:drop(active), notebook > header > tabs > arrow:drop(active), columnview.view > header > button:drop(active), treeview.view > header > button:drop(active), button:drop(active) { color: #33d17a; border-color: #33d17a; box-shadow: inset 0 0 0 1px #33d17a; }
 
-notebook > header tabs > tab.small-button, notebook > header > tabs > arrow.small-button, button.small-button { padding: 0px; min-height: 10px; min-width: 10px; }
+notebook > header tabs > tab.small-button, notebook > header > tabs > arrow.small-button, columnview.view > header > button.small-button, treeview.view > header > button.small-button, button.small-button { padding: 0px; min-height: 10px; min-width: 10px; }
 
-notebook > header tabs > tab.osd, notebook > header > tabs > arrow.osd, button.osd { min-width: 26px; min-height: 32px; color: #66cbec; border-radius: 5px; border: none; box-shadow: none; }
+notebook > header tabs > tab.osd, notebook > header > tabs > arrow.osd, columnview.view > header > button.osd, treeview.view > header > button.osd, button.osd { min-width: 26px; min-height: 32px; color: #66cbec; border-radius: 5px; border: none; box-shadow: none; }
 
 notebook > header tabs > tab.osd.image-button, notebook > header > tabs > arrow.osd.image-button, button.osd.image-button { min-width: 30px; }
 
@@ -269,7 +265,7 @@ notebook > header tabs > tab.osd:hover, notebook > header > tabs > arrow.osd:hov
 
 notebook > header tabs > tab.osd:active, notebook > header > tabs > arrow.osd:active, notebook > header tabs > tab.osd:checked, notebook > header > tabs > arrow.osd:checked, button.osd:active, button.osd:checked { box-shadow: 0 0 3px 2px #669900; transition: 50ms; border: none; box-shadow: none; }
 
-.app-notification button, popover.background.touch-selection button, popover.background.magnifier button, .osd notebook > header tabs > tab, notebook > header .osd tabs > tab, .osd notebook > header > tabs > arrow, .osd button { color: #66cbec; background-color: rgba(32, 61, 121, 0.7); border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+.app-notification button, popover.background.touch-selection button, popover.background.magnifier button, .osd notebook > header tabs > tab, notebook > header .osd tabs > tab, .osd notebook > header > tabs > arrow, .osd columnview.view > header > button, .osd treeview.view > header > button, .osd button { color: #66cbec; background-color: rgba(32, 61, 121, 0.7); border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 .app-notification button:hover, popover.background.touch-selection button:hover, popover.background.magnifier button:hover, .osd notebook > header tabs > tab:hover, notebook > header .osd tabs > tab:hover, .osd notebook > header > tabs > arrow:hover, .osd button:hover { border-color: alpha(#d1ff96,1); }
 
@@ -287,17 +283,19 @@ notebook > header tabs > tab.osd:active, notebook > header > tabs > arrow.osd:ac
 
 .app-notification button.flat:active, popover.background.touch-selection button.flat:active, popover.background.magnifier button.flat:active, .app-notification button.flat:checked, popover.background.touch-selection button.flat:checked, popover.background.magnifier button.flat:checked, .osd notebook > header tabs > tab.flat:active, notebook > header .osd tabs > tab.flat:active, .osd notebook > header > tabs > arrow.flat:active, .osd notebook > header tabs > tab.flat:checked, notebook > header .osd tabs > tab.flat:checked, .osd notebook > header > tabs > arrow.flat:checked, .osd button.flat:active, .osd button.flat:checked { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
 
-notebook > header tabs > tab.suggested-action, notebook > header > tabs > arrow.suggested-action, button.suggested-action { color: black; background-color: #33d17a; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
+notebook > header tabs > tab.suggested-action, notebook > header > tabs > arrow.suggested-action, columnview.view > header > button.suggested-action, treeview.view > header > button.suggested-action, button.suggested-action { color: black; background-color: #33d17a; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-notebook > header tabs > tab.suggested-action, notebook > header > tabs > arrow.suggested-action, button.suggested-action { outline: 0 solid transparent; outline-offset: 4px; }
+notebook > header tabs > tab.suggested-action, notebook > header > tabs > arrow.suggested-action, columnview.view > header > button.suggested-action, treeview.view > header > button.suggested-action, button.suggested-action { outline: 0 solid transparent; outline-offset: 4px; }
 
 notebook > header tabs > tab.suggested-action:focus:focus-visible, notebook > header > tabs > arrow.suggested-action:focus:focus-visible, button.suggested-action:focus:focus-visible { outline-color: rgba(255, 255, 255, 0.3); outline-width: 2px; outline-offset: -2px; }
 
 notebook > header tabs > tab.suggested-action.flat, notebook > header > tabs > arrow.suggested-action.flat, button.suggested-action.flat { border-color: transparent; background-color: transparent; background-image: none; box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; color: #33d17a; }
 
-notebook > header tabs > tab.suggested-action:hover, notebook > header > tabs > arrow.suggested-action:hover, button.suggested-action:hover { border-color: alpha(#d1ff96,1); }
+notebook > header tabs > tab.suggested-action:hover, notebook > header > tabs > arrow.suggested-action:hover, notebook > header tabs > tab.suggested-action:focus, notebook > header > tabs > arrow.suggested-action:focus, button.suggested-action:hover, button.suggested-action:focus { border-color: alpha(#d1ff96,1); }
 
-notebook > header tabs > tab.suggested-action:active, notebook > header > tabs > arrow.suggested-action:active, notebook > header tabs > tab.suggested-action:checked, notebook > header > tabs > arrow.suggested-action:checked, button.suggested-action:active, button.suggested-action:checked { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
+notebook > header tabs > tab.suggested-action:active, notebook > header > tabs > arrow.suggested-action:active, button.suggested-action:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
+
+notebook > header tabs > tab.suggested-action:checked, notebook > header > tabs > arrow.suggested-action:checked, button.suggested-action:checked { color: #d1ff96; background-color: #669900; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 notebook > header tabs > tab.suggested-action.flat:disabled, notebook > header > tabs > arrow.suggested-action.flat:disabled, button.suggested-action.flat:disabled { border-color: transparent; background-color: transparent; background-image: none; box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; color: rgba(51, 209, 122, 0.8); }
 
@@ -311,17 +309,19 @@ notebook > header tabs > tab.suggested-action:disabled:active, notebook > header
 
 .osd notebook > header tabs > tab.suggested-action:disabled, notebook > header .osd tabs > tab.suggested-action:disabled, .osd notebook > header > tabs > arrow.suggested-action:disabled, .osd button.suggested-action:disabled:backdrop, .osd button.suggested-action:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
-notebook > header tabs > tab.destructive-action, notebook > header > tabs > arrow.destructive-action, button.destructive-action { color: white; background-color: #CC0000; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
+notebook > header tabs > tab.destructive-action, notebook > header > tabs > arrow.destructive-action, columnview.view > header > button.destructive-action, treeview.view > header > button.destructive-action, button.destructive-action { color: white; background-color: #CC0000; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
 
-notebook > header tabs > tab.destructive-action, notebook > header > tabs > arrow.destructive-action, button.destructive-action { outline: 0 solid transparent; outline-offset: 4px; }
+notebook > header tabs > tab.destructive-action, notebook > header > tabs > arrow.destructive-action, columnview.view > header > button.destructive-action, treeview.view > header > button.destructive-action, button.destructive-action { outline: 0 solid transparent; outline-offset: 4px; }
 
 notebook > header tabs > tab.destructive-action:focus:focus-visible, notebook > header > tabs > arrow.destructive-action:focus:focus-visible, button.destructive-action:focus:focus-visible { outline-color: rgba(255, 255, 255, 0.3); outline-width: 2px; outline-offset: -2px; }
 
 notebook > header tabs > tab.destructive-action.flat, notebook > header > tabs > arrow.destructive-action.flat, button.destructive-action.flat { border-color: transparent; background-color: transparent; background-image: none; box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; color: #CC0000; }
 
-notebook > header tabs > tab.destructive-action:hover, notebook > header > tabs > arrow.destructive-action:hover, button.destructive-action:hover { border-color: alpha(#d1ff96,1); }
+notebook > header tabs > tab.destructive-action:hover, notebook > header > tabs > arrow.destructive-action:hover, notebook > header tabs > tab.destructive-action:focus, notebook > header > tabs > arrow.destructive-action:focus, button.destructive-action:hover, button.destructive-action:focus { border-color: alpha(#d1ff96,1); }
 
-notebook > header tabs > tab.destructive-action:active, notebook > header > tabs > arrow.destructive-action:active, notebook > header tabs > tab.destructive-action:checked, notebook > header > tabs > arrow.destructive-action:checked, button.destructive-action:active, button.destructive-action:checked { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
+notebook > header tabs > tab.destructive-action:active, notebook > header > tabs > arrow.destructive-action:active, button.destructive-action:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
+
+notebook > header tabs > tab.destructive-action:checked, notebook > header > tabs > arrow.destructive-action:checked, button.destructive-action:checked { color: #d1ff96; background-color: #669900; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 notebook > header tabs > tab.destructive-action.flat:disabled, notebook > header > tabs > arrow.destructive-action.flat:disabled, button.destructive-action.flat:disabled { border-color: transparent; background-color: transparent; background-image: none; box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; color: rgba(204, 0, 0, 0.8); }
 
@@ -339,19 +339,19 @@ stackswitcher > button > label { padding: 0 6px; margin: 0 -6px; }
 
 stackswitcher > button > image { padding: 3px 6px; margin: -3px -6px; }
 
-notebook > header tabs.stack-switcher > tab, notebook > header > tabs.stack-switcher > arrow, notebook > header tabs.stack-switcher > tab.linked, notebook > header > tabs.stack-switcher > arrow.linked, notebook > header tabs.stack-switcher > tab.linked.horizontal, notebook > header > tabs.stack-switcher > arrow.linked.horizontal, notebook > header tabs.stack-switcher > tab.linked.vertical, notebook > header > tabs.stack-switcher > arrow.linked.vertical, notebook > header tabs.stack-switcher > tab:first-child, notebook > header > tabs.stack-switcher > arrow:first-child, notebook > header tabs.stack-switcher > tab:last-child, notebook > header > tabs.stack-switcher > arrow:last-child, notebook > header tabs.stack-switcher > tab:not(:first-child), notebook > header > tabs.stack-switcher > arrow:not(:first-child), notebook > header tabs.stack-switcher > tab:not(:last-child), notebook > header > tabs.stack-switcher > arrow:not(:last-child), notebook > header tabs.stack-switcher > tab:dir(ltr):not(:first-child), notebook > header > tabs.stack-switcher > arrow:dir(ltr):not(:first-child), notebook > header tabs.stack-switcher > tab:dir(ltr):not(:last-child), notebook > header > tabs.stack-switcher > arrow:dir(ltr):not(:last-child), notebook > header tabs.stack-switcher > tab:dir(rtl):not(:first-child), notebook > header > tabs.stack-switcher > arrow:dir(rtl):not(:first-child), notebook > header tabs.stack-switcher > tab:dir(rtl):not(:last-child), notebook > header > tabs.stack-switcher > arrow:dir(rtl):not(:last-child), notebook > header tabs.stack-switcher > tab.radio, notebook > header > tabs.stack-switcher > arrow.radio, stackswitcher > button, stackswitcher > button.linked, stackswitcher > button.linked.horizontal, stackswitcher > button.linked.vertical, stackswitcher > button:first-child, stackswitcher > button:last-child, stackswitcher > button:not(:first-child), stackswitcher > button:not(:last-child), stackswitcher > button:dir(ltr):not(:first-child), stackswitcher > button:dir(ltr):not(:last-child), stackswitcher > button:dir(rtl):not(:first-child), stackswitcher > button:dir(rtl):not(:last-child), stackswitcher > button.radio, stackswitcher.linked > button, stackswitcher.linked > button.linked, stackswitcher.linked > button.linked.horizontal, stackswitcher.linked > button.linked.vertical, stackswitcher.linked > button:first-child, stackswitcher.linked > button:last-child, stackswitcher.linked > button:not(:first-child), stackswitcher.linked > button:not(:last-child), stackswitcher.linked > button:dir(ltr):not(:first-child), stackswitcher.linked > button:dir(ltr):not(:last-child), stackswitcher.linked > button:dir(rtl):not(:first-child), stackswitcher.linked > button:dir(rtl):not(:last-child), stackswitcher.linked > button.radio, stackswitcher.linked:not(.vertical) > button, stackswitcher.linked:not(.vertical) > button.linked, stackswitcher.linked:not(.vertical) > button.linked.horizontal, stackswitcher.linked:not(.vertical) > button.linked.vertical, stackswitcher.linked:not(.vertical) > button:first-child, stackswitcher.linked:not(.vertical) > button:last-child, stackswitcher.linked:not(.vertical) > button:not(:first-child), stackswitcher.linked:not(.vertical) > button:not(:last-child), stackswitcher.linked:not(.vertical) > button:dir(ltr):not(:first-child), stackswitcher.linked:not(.vertical) > button:dir(ltr):not(:last-child), stackswitcher.linked:not(.vertical) > button:dir(rtl):not(:first-child), stackswitcher.linked:not(.vertical) > button:dir(rtl):not(:last-child), stackswitcher.linked:not(.vertical) > button.radio, .stack-switcher > button, .stack-switcher > button.linked, .stack-switcher > button.linked.horizontal, .stack-switcher > button.linked.vertical, .stack-switcher > button:first-child, .stack-switcher > button:last-child, .stack-switcher > button:not(:first-child), .stack-switcher > button:not(:last-child), .stack-switcher > button:dir(ltr):not(:first-child), .stack-switcher > button:dir(ltr):not(:last-child), .stack-switcher > button:dir(rtl):not(:first-child), .stack-switcher > button:dir(rtl):not(:last-child), .stack-switcher > button.radio { border-radius: 9999px; border-width: 1px; border-style: solid; margin: 5px; }
+notebook > header tabs.stack-switcher > tab, notebook > header > tabs.stack-switcher > arrow, columnview.view > header.stack-switcher > button, treeview.view > header.stack-switcher > button, notebook > header tabs.stack-switcher > tab.linked, notebook > header > tabs.stack-switcher > arrow.linked, columnview.view > header.stack-switcher > button.linked, treeview.view > header.stack-switcher > button.linked, notebook > header tabs.stack-switcher > tab.linked.horizontal, notebook > header > tabs.stack-switcher > arrow.linked.horizontal, columnview.view > header.stack-switcher > button.linked.horizontal, treeview.view > header.stack-switcher > button.linked.horizontal, notebook > header tabs.stack-switcher > tab.linked.vertical, notebook > header > tabs.stack-switcher > arrow.linked.vertical, columnview.view > header.stack-switcher > button.linked.vertical, treeview.view > header.stack-switcher > button.linked.vertical, notebook > header tabs.stack-switcher > tab:first-child, notebook > header > tabs.stack-switcher > arrow:first-child, columnview.view > header.stack-switcher > button:first-child, treeview.view > header.stack-switcher > button:first-child, notebook > header tabs.stack-switcher > tab:last-child, notebook > header > tabs.stack-switcher > arrow:last-child, columnview.view > header.stack-switcher > button:last-child, treeview.view > header.stack-switcher > button:last-child, notebook > header tabs.stack-switcher > tab:not(:first-child), notebook > header > tabs.stack-switcher > arrow:not(:first-child), columnview.view > header.stack-switcher > button:not(:first-child), treeview.view > header.stack-switcher > button:not(:first-child), notebook > header tabs.stack-switcher > tab:not(:last-child), notebook > header > tabs.stack-switcher > arrow:not(:last-child), columnview.view > header.stack-switcher > button:not(:last-child), treeview.view > header.stack-switcher > button:not(:last-child), notebook > header tabs.stack-switcher > tab:dir(ltr):not(:first-child), notebook > header > tabs.stack-switcher > arrow:dir(ltr):not(:first-child), columnview.view > header.stack-switcher > button:dir(ltr):not(:first-child), treeview.view > header.stack-switcher > button:dir(ltr):not(:first-child), notebook > header tabs.stack-switcher > tab:dir(ltr):not(:last-child), notebook > header > tabs.stack-switcher > arrow:dir(ltr):not(:last-child), columnview.view > header.stack-switcher > button:dir(ltr):not(:last-child), treeview.view > header.stack-switcher > button:dir(ltr):not(:last-child), notebook > header tabs.stack-switcher > tab:dir(rtl):not(:first-child), notebook > header > tabs.stack-switcher > arrow:dir(rtl):not(:first-child), columnview.view > header.stack-switcher > button:dir(rtl):not(:first-child), treeview.view > header.stack-switcher > button:dir(rtl):not(:first-child), notebook > header tabs.stack-switcher > tab:dir(rtl):not(:last-child), notebook > header > tabs.stack-switcher > arrow:dir(rtl):not(:last-child), columnview.view > header.stack-switcher > button:dir(rtl):not(:last-child), treeview.view > header.stack-switcher > button:dir(rtl):not(:last-child), notebook > header tabs.stack-switcher > tab.radio, notebook > header > tabs.stack-switcher > arrow.radio, columnview.view > header.stack-switcher > button.radio, treeview.view > header.stack-switcher > button.radio, stackswitcher > button, stackswitcher > button.linked, stackswitcher > button.linked.horizontal, stackswitcher > button.linked.vertical, stackswitcher > button:first-child, stackswitcher > button:last-child, stackswitcher > button:not(:first-child), stackswitcher > button:not(:last-child), stackswitcher > button:dir(ltr):not(:first-child), stackswitcher > button:dir(ltr):not(:last-child), stackswitcher > button:dir(rtl):not(:first-child), stackswitcher > button:dir(rtl):not(:last-child), stackswitcher > button.radio, stackswitcher.linked > button, stackswitcher.linked > button.linked, stackswitcher.linked > button.linked.horizontal, stackswitcher.linked > button.linked.vertical, stackswitcher.linked > button:first-child, stackswitcher.linked > button:last-child, stackswitcher.linked > button:not(:first-child), stackswitcher.linked > button:not(:last-child), stackswitcher.linked > button:dir(ltr):not(:first-child), stackswitcher.linked > button:dir(ltr):not(:last-child), stackswitcher.linked > button:dir(rtl):not(:first-child), stackswitcher.linked > button:dir(rtl):not(:last-child), stackswitcher.linked > button.radio, stackswitcher.linked:not(.vertical) > button, stackswitcher.linked:not(.vertical) > button.linked, stackswitcher.linked:not(.vertical) > button.linked.horizontal, stackswitcher.linked:not(.vertical) > button.linked.vertical, stackswitcher.linked:not(.vertical) > button:first-child, stackswitcher.linked:not(.vertical) > button:last-child, stackswitcher.linked:not(.vertical) > button:not(:first-child), stackswitcher.linked:not(.vertical) > button:not(:last-child), stackswitcher.linked:not(.vertical) > button:dir(ltr):not(:first-child), stackswitcher.linked:not(.vertical) > button:dir(ltr):not(:last-child), stackswitcher.linked:not(.vertical) > button:dir(rtl):not(:first-child), stackswitcher.linked:not(.vertical) > button:dir(rtl):not(:last-child), stackswitcher.linked:not(.vertical) > button.radio, .stack-switcher > button, .stack-switcher > button.linked, .stack-switcher > button.linked.horizontal, .stack-switcher > button.linked.vertical, .stack-switcher > button:first-child, .stack-switcher > button:last-child, .stack-switcher > button:not(:first-child), .stack-switcher > button:not(:last-child), .stack-switcher > button:dir(ltr):not(:first-child), .stack-switcher > button:dir(ltr):not(:last-child), .stack-switcher > button:dir(rtl):not(:first-child), .stack-switcher > button:dir(rtl):not(:last-child), .stack-switcher > button.radio { border-radius: 9999px; border-width: 1px; border-style: solid; margin: 5px; }
 
-notebook > header tabs.stack-switcher > tab.text-button, notebook > header > tabs.stack-switcher > arrow.text-button, stackswitcher > button.text-button, stackswitcher.linked > button.text-button, stackswitcher.linked:not(.vertical) > button.text-button, .stack-switcher > button.text-button { min-width: 80px; }
+notebook > header tabs.stack-switcher > tab.text-button, notebook > header > tabs.stack-switcher > arrow.text-button, columnview.view > header.stack-switcher > button.text-button, treeview.view > header.stack-switcher > button.text-button, stackswitcher > button.text-button, stackswitcher.linked > button.text-button, stackswitcher.linked:not(.vertical) > button.text-button, .stack-switcher > button.text-button { min-width: 80px; }
 
-notebook > header tabs.stack-switcher > tab.circular, notebook > header > tabs.stack-switcher > arrow.circular, stackswitcher > button.circular, stackswitcher > button.text-button.circular, stackswitcher.linked > button.circular, stackswitcher.linked > button.text-button.circular, stackswitcher.linked:not(.vertical) > button.circular, stackswitcher.linked:not(.vertical) > button.text-button.circular, .stack-switcher > button.circular, .stack-switcher > button.text-button.circular { min-width: 32px; min-height: 32px; padding: 0; }
+notebook > header tabs.stack-switcher > tab.circular, notebook > header > tabs.stack-switcher > arrow.circular, columnview.view > header.stack-switcher > button.circular, treeview.view > header.stack-switcher > button.circular, stackswitcher > button.circular, stackswitcher > button.text-button.circular, stackswitcher.linked > button.circular, stackswitcher.linked > button.text-button.circular, stackswitcher.linked:not(.vertical) > button.circular, stackswitcher.linked:not(.vertical) > button.text-button.circular, .stack-switcher > button.circular, .stack-switcher > button.text-button.circular { min-width: 32px; min-height: 32px; padding: 0; }
 
-notebook > header tabs > tab.font > box, notebook > header > tabs > arrow.font > box, button.font > box { border-spacing: 6px; }
+notebook > header tabs > tab.font > box, notebook > header > tabs > arrow.font > box, columnview.view > header > button.font > box, treeview.view > header > button.font > box, button.font > box { border-spacing: 6px; }
 
 notebook > header tabs > tab.font > box > box > label, notebook > header > tabs > arrow.font > box > box > label, button.font > box > box > label { font-weight: bold; }
 
-menubutton.circular notebook > header tabs > tab, notebook > header menubutton.circular tabs > tab, menubutton.circular notebook > header > tabs > arrow, notebook > header tabs > tab.circular, notebook > header > tabs > arrow.circular, menubutton.circular button, button.circular { min-width: 32px; min-height: 32px; padding: 0; border-radius: 9999px; }
+menubutton.circular notebook > header tabs > tab, notebook > header menubutton.circular tabs > tab, menubutton.circular notebook > header > tabs > arrow, menubutton.circular columnview.view > header > button, menubutton.circular treeview.view > header > button, notebook > header tabs > tab.circular, notebook > header > tabs > arrow.circular, columnview.view > header > button.circular, treeview.view > header > button.circular, menubutton.circular button, button.circular { min-width: 32px; min-height: 32px; padding: 0; border-radius: 9999px; }
 
-menubutton.circular notebook > header tabs > tab label, notebook > header menubutton.circular tabs > tab label, menubutton.circular notebook > header > tabs > arrow label, notebook > header tabs > tab.circular label, notebook > header > tabs > arrow.circular label, menubutton.circular button label, button.circular label { padding: 0; }
+menubutton.circular notebook > header tabs > tab label, notebook > header menubutton.circular tabs > tab label, menubutton.circular notebook > header > tabs > arrow label, notebook > header tabs > tab.circular label, notebook > header > tabs > arrow.circular label, columnview.view > header > button.circular label, treeview.view > header > button.circular label, menubutton.circular button label, button.circular label { padding: 0; }
 
 stacksidebar row.needs-attention > label, stackswitcher > button.needs-attention > label, stackswitcher > button.needs-attention > image { animation: needs_attention 150ms ease-in; background-image: radial-gradient(farthest-side, #f57900 96%, rgba(245, 121, 0, 0)); background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; background-position: right 3px, right 2px; }
 
@@ -359,28 +359,24 @@ stacksidebar row.needs-attention > label:backdrop, stackswitcher > button.needs-
 
 stacksidebar row.needs-attention > label:dir(rtl), stackswitcher > button.needs-attention > label:dir(rtl), stackswitcher > button.needs-attention > image:dir(rtl) { background-position: left 3px, left 2px; }
 
-.linked:not(.vertical) > filechooserbutton > combobox:dir(rtl):not(:last-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(rtl):not(:last-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(rtl):not(:last-child) > box > button.combo, .linked:not(.vertical) > filechooserbutton > combobox:dir(ltr):not(:first-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(ltr):not(:first-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(ltr):not(:first-child) > box > button.combo, dropdown.linked button:nth-child(2):dir(ltr), combobox.linked button:nth-child(2):dir(ltr), .linked:not(.vertical) > menubutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > dropdown:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > colorbutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > fontbutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > filechooserbutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > menubutton:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > dropdown:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > colorbutton:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > fontbutton:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > filechooserbutton:dir(ltr):not(:first-child) > button, spinbutton.vertical.linked:not(.vertical) > text:dir(rtl):not(:last-child), .linked:not(.vertical) > spinbutton:dir(rtl):not(:last-child):not(.vertical), .linked:not(.vertical) > entry:dir(rtl):not(:last-child), notebook > header tabs.linked:not(.vertical) > tab:dir(rtl):not(:last-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(rtl):not(:last-child), .linked:not(.vertical) > button:dir(rtl):not(:last-child), spinbutton.vertical.linked:not(.vertical) > text:dir(ltr):not(:first-child), .linked:not(.vertical) > spinbutton:dir(ltr):not(:first-child):not(.vertical), .linked:not(.vertical) > entry:dir(ltr):not(:first-child), notebook > header tabs.linked:not(.vertical) > tab:dir(ltr):not(:first-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(ltr):not(:first-child), .linked:not(.vertical) > button:dir(ltr):not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0px; }
+.linked:not(.vertical) > filechooserbutton > combobox:dir(rtl):not(:last-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(rtl):not(:last-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(rtl):not(:last-child) > box > button.combo, .linked:not(.vertical) > filechooserbutton > combobox:dir(ltr):not(:first-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(ltr):not(:first-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(ltr):not(:first-child) > box > button.combo, dropdown.linked button:nth-child(2):dir(ltr), combobox.linked button:nth-child(2):dir(ltr), .linked:not(.vertical) > menubutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > dropdown:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > colorbutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > fontbutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > filechooserbutton:dir(rtl):not(:last-child) > button, .linked:not(.vertical) > menubutton:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > dropdown:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > colorbutton:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > fontbutton:dir(ltr):not(:first-child) > button, .linked:not(.vertical) > filechooserbutton:dir(ltr):not(:first-child) > button, spinbutton.vertical.linked:not(.vertical) > text:dir(rtl):not(:last-child), .linked:not(.vertical) > spinbutton:dir(rtl):not(:last-child):not(.vertical), .linked:not(.vertical) > entry:dir(rtl):not(:last-child), notebook > header tabs.linked:not(.vertical) > tab:dir(rtl):not(:last-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(rtl):not(:last-child), columnview.view > header.linked:not(.vertical) > button:dir(rtl):not(:last-child), treeview.view > header.linked:not(.vertical) > button:dir(rtl):not(:last-child), .linked:not(.vertical) > button:dir(rtl):not(:last-child), spinbutton.vertical.linked:not(.vertical) > text:dir(ltr):not(:first-child), .linked:not(.vertical) > spinbutton:dir(ltr):not(:first-child):not(.vertical), .linked:not(.vertical) > entry:dir(ltr):not(:first-child), notebook > header tabs.linked:not(.vertical) > tab:dir(ltr):not(:first-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(ltr):not(:first-child), columnview.view > header.linked:not(.vertical) > button:dir(ltr):not(:first-child), treeview.view > header.linked:not(.vertical) > button:dir(ltr):not(:first-child), .linked:not(.vertical) > button:dir(ltr):not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0px; }
 
-.linked:not(.vertical) > filechooserbutton > combobox:dir(rtl):not(:first-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(rtl):not(:first-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(rtl):not(:first-child) > box > button.combo, .linked:not(.vertical) > filechooserbutton > combobox:dir(ltr):not(:last-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(ltr):not(:last-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(ltr):not(:last-child) > box > button.combo, dropdown.linked button:nth-child(2):dir(rtl), combobox.linked button:nth-child(2):dir(rtl), .linked:not(.vertical) > menubutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > dropdown:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > colorbutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > fontbutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > filechooserbutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > menubutton:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > dropdown:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > colorbutton:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > fontbutton:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > filechooserbutton:dir(ltr):not(:last-child) > button, spinbutton.vertical.linked:not(.vertical) > text:dir(rtl):not(:first-child), .linked:not(.vertical) > spinbutton:dir(rtl):not(:first-child):not(.vertical), .linked:not(.vertical) > entry:dir(rtl):not(:first-child), notebook > header tabs.linked:not(.vertical) > tab:dir(rtl):not(:first-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(rtl):not(:first-child), .linked:not(.vertical) > button:dir(rtl):not(:first-child), spinbutton.vertical.linked:not(.vertical) > text:dir(ltr):not(:last-child), .linked:not(.vertical) > spinbutton:dir(ltr):not(:last-child):not(.vertical), .linked:not(.vertical) > entry:dir(ltr):not(:last-child), notebook > header tabs.linked:not(.vertical) > tab:dir(ltr):not(:last-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(ltr):not(:last-child), .linked:not(.vertical) > button:dir(ltr):not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0px; }
+.linked:not(.vertical) > filechooserbutton > combobox:dir(rtl):not(:first-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(rtl):not(:first-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(rtl):not(:first-child) > box > button.combo, .linked:not(.vertical) > filechooserbutton > combobox:dir(ltr):not(:last-child) > box > button.combo, .linked:not(.vertical) > appchooserbutton > combobox:dir(ltr):not(:last-child) > box > button.combo, .linked:not(.vertical) > combobox:dir(ltr):not(:last-child) > box > button.combo, dropdown.linked button:nth-child(2):dir(rtl), combobox.linked button:nth-child(2):dir(rtl), .linked:not(.vertical) > menubutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > dropdown:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > colorbutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > fontbutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > filechooserbutton:dir(rtl):not(:first-child) > button, .linked:not(.vertical) > menubutton:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > dropdown:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > colorbutton:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > fontbutton:dir(ltr):not(:last-child) > button, .linked:not(.vertical) > filechooserbutton:dir(ltr):not(:last-child) > button, spinbutton.vertical.linked:not(.vertical) > text:dir(rtl):not(:first-child), .linked:not(.vertical) > spinbutton:dir(rtl):not(:first-child):not(.vertical), .linked:not(.vertical) > entry:dir(rtl):not(:first-child), notebook > header tabs.linked:not(.vertical) > tab:dir(rtl):not(:first-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(rtl):not(:first-child), columnview.view > header.linked:not(.vertical) > button:dir(rtl):not(:first-child), treeview.view > header.linked:not(.vertical) > button:dir(rtl):not(:first-child), .linked:not(.vertical) > button:dir(rtl):not(:first-child), spinbutton.vertical.linked:not(.vertical) > text:dir(ltr):not(:last-child), .linked:not(.vertical) > spinbutton:dir(ltr):not(:last-child):not(.vertical), .linked:not(.vertical) > entry:dir(ltr):not(:last-child), notebook > header tabs.linked:not(.vertical) > tab:dir(ltr):not(:last-child), notebook > header > tabs.linked:not(.vertical) > arrow:dir(ltr):not(:last-child), columnview.view > header.linked:not(.vertical) > button:dir(ltr):not(:last-child), treeview.view > header.linked:not(.vertical) > button:dir(ltr):not(:last-child), .linked:not(.vertical) > button:dir(ltr):not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0px; }
 
-.linked.vertical > filechooserbutton > combobox:not(:first-child) > box > button.combo, .linked.vertical > appchooserbutton > combobox:not(:first-child) > box > button.combo, .linked.vertical > combobox:not(:first-child) > box > button.combo, .linked.vertical > menubutton:not(:first-child) > button, .linked.vertical > dropdown:not(:first-child) > button, .linked.vertical > colorbutton:not(:first-child) > button, .linked.vertical > fontbutton:not(:first-child) > button, .linked.vertical > filechooserbutton:not(:first-child) > button, spinbutton.vertical.linked > text:not(:first-child), .linked.vertical > spinbutton:not(:first-child):not(.vertical), .linked.vertical > entry:not(:first-child), notebook > header tabs.linked.vertical > tab:not(:first-child), notebook > header > tabs.linked.vertical > arrow:not(:first-child), .linked.vertical > button:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: 0px; }
+.linked.vertical > filechooserbutton > combobox:not(:first-child) > box > button.combo, .linked.vertical > appchooserbutton > combobox:not(:first-child) > box > button.combo, .linked.vertical > combobox:not(:first-child) > box > button.combo, .linked.vertical > menubutton:not(:first-child) > button, .linked.vertical > dropdown:not(:first-child) > button, .linked.vertical > colorbutton:not(:first-child) > button, .linked.vertical > fontbutton:not(:first-child) > button, .linked.vertical > filechooserbutton:not(:first-child) > button, spinbutton.vertical.linked > text:not(:first-child), .linked.vertical > spinbutton:not(:first-child):not(.vertical), .linked.vertical > entry:not(:first-child), notebook > header tabs.linked.vertical > tab:not(:first-child), notebook > header > tabs.linked.vertical > arrow:not(:first-child), columnview.view > header.linked.vertical > button:not(:first-child), treeview.view > header.linked.vertical > button:not(:first-child), .linked.vertical > button:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: 0px; }
 
-.linked.vertical > filechooserbutton > combobox:not(:last-child) > box > button.combo, .linked.vertical > appchooserbutton > combobox:not(:last-child) > box > button.combo, .linked.vertical > combobox:not(:last-child) > box > button.combo, .linked.vertical > menubutton:not(:last-child) > button, .linked.vertical > dropdown:not(:last-child) > button, .linked.vertical > colorbutton:not(:last-child) > button, .linked.vertical > fontbutton:not(:last-child) > button, .linked.vertical > filechooserbutton:not(:last-child) > button, spinbutton.vertical.linked > text:not(:last-child), .linked.vertical > spinbutton:not(:last-child):not(.vertical), .linked.vertical > entry:not(:last-child), notebook > header tabs.linked.vertical > tab:not(:last-child), notebook > header > tabs.linked.vertical > arrow:not(:last-child), .linked.vertical > button:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 0px; }
+.linked.vertical > filechooserbutton > combobox:not(:last-child) > box > button.combo, .linked.vertical > appchooserbutton > combobox:not(:last-child) > box > button.combo, .linked.vertical > combobox:not(:last-child) > box > button.combo, .linked.vertical > menubutton:not(:last-child) > button, .linked.vertical > dropdown:not(:last-child) > button, .linked.vertical > colorbutton:not(:last-child) > button, .linked.vertical > fontbutton:not(:last-child) > button, .linked.vertical > filechooserbutton:not(:last-child) > button, spinbutton.vertical.linked > text:not(:last-child), .linked.vertical > spinbutton:not(:last-child):not(.vertical), .linked.vertical > entry:not(:last-child), notebook > header tabs.linked.vertical > tab:not(:last-child), notebook > header > tabs.linked.vertical > arrow:not(:last-child), columnview.view > header.linked.vertical > button:not(:last-child), treeview.view > header.linked.vertical > button:not(:last-child), .linked.vertical > button:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 0px; }
 
 button.link, button.link:hover, button.link:active, button.link:checked, modelbutton.flat arrow:not(:hover):not(:active):not(:checked):not(:disabled), modelbutton.flat:not(:hover):not(:active):not(:checked):not(:disabled) { background-color: transparent; background-image: none; border-color: transparent; box-shadow: inset 0 1px rgba(255, 255, 255, 0), 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; }
 
 /* menu buttons */
 modelbutton.flat { min-height: 20px; padding-left: 5px; padding-right: 5px; border-radius: 3px; border: 1px solid transparent; }
 
-modelbutton.flat:hover { border-color: alpha(#d1ff96,1); }
+modelbutton.flat:hover { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border-color: alpha(#d1ff96,1); }
 
 modelbutton.flat:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
-modelbutton.flat:selected { color: #d1ff96; background-color: #669900; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
-
 modelbutton.flat arrow { background: none; min-width: 16px; min-height: 16px; border: 1px solid transparent; opacity: 1; }
-
-modelbutton.flat arrow:hover { border-color: alpha(#d1ff96,1); }
 
 modelbutton.flat arrow.left { -gtk-icon-source: -gtk-icontheme("go-previous-symbolic"); }
 
@@ -424,7 +420,7 @@ link { transition-property: outline, outline-width, outline-offset, outline-colo
 
 link { outline: 0 solid transparent; outline-offset: 4px; }
 
-link:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+link:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 button.link, button.link:hover, button.link:active, button.link:checked { text-shadow: none; }
 
@@ -486,8 +482,6 @@ dropdown > popover.menu.background > contents { padding: 0; }
 
 dropdown > button > box { border-spacing: 6px; }
 
-dropdown > button > box > stack > row.activatable:hover { background: none; box-shadow: none; }
-
 dropdown arrow, combobox arrow { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); min-height: 16px; min-width: 16px; }
 
 dropdown > popover.menu > contents modelbutton, combobox > popover.menu > contents modelbutton { padding-left: 9px; padding-right: 9px; }
@@ -498,9 +492,7 @@ dropdown popover, combobox popover { margin-top: 6px; padding: 0; }
 
 dropdown popover listview, combobox popover listview { margin: 8px 0; }
 
-dropdown popover listview > row.activatable, combobox popover listview > row.activatable { padding: 8px; }
-
-dropdown popover listview > row.activatable:selected, dropdown popover listview > row.activatable:selected:hover, combobox popover listview > row.activatable:selected, combobox popover listview > row.activatable:selected:hover { outline-color: rgba(255, 255, 255, 0.3); color: #EDF0F5; background-color: #669900; box-shadow: none; }
+dropdown popover listview > row.activatable, combobox popover listview > row.activatable { padding: 8px; /*&:selected { @include button(checked); &, &:hover { @include button(hover); outline-color: $alt_focus_border_color; color: $text-color; background-color: $menu_selected_color; box-shadow: none; } }*/ }
 
 dropdown popover .dropdown-searchbar, combobox popover .dropdown-searchbar { padding: 6px; border-bottom: 1px solid #595757; }
 
@@ -539,13 +531,13 @@ windowcontrols:not(.empty).start:dir(ltr), windowcontrols:not(.empty).end:dir(rt
 
 windowcontrols:not(.empty).start:dir(rtl), windowcontrols:not(.empty).end:dir(ltr) { margin-left: 7px; }
 
-windowcontrols button { padding-right: 6px; padding-left: 6px; min-width: 0; color: white; background-color: #507800; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+windowcontrols button { padding-right: 6px; padding-left: 6px; min-width: 0; color: white; background-color: #507800; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 windowcontrols button:hover { border-color: alpha(#d1ff96,1); }
 
 windowcontrols button:active, windowcontrols button:checked { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
 
-windowcontrols button:backdrop { color: white; background-color: #3f3e3e; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); background-image: none; }
+windowcontrols button:backdrop { color: white; background-color: #3f3e3e; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); background-image: none; }
 
 windowcontrols button:backdrop:hover { border-color: alpha(#d1ff96,1); }
 
@@ -553,7 +545,7 @@ windowcontrols button:backdrop:active { box-shadow: 0 0 3px 2px #669900; transit
 
 windowcontrols button.close { padding-right: 12px; padding-left: 12px; }
 
-windowcontrols button.close:not(:backdrop) { color: #EDF0F5; background-color: #760a0a; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+windowcontrols button.close:not(:backdrop) { color: #EDF0F5; background-color: #833e0b; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 windowcontrols button.close:not(:backdrop):hover { border-color: alpha(#d1ff96,1); }
 
@@ -610,7 +602,7 @@ columnview.view, treeview.view { border-left-color: #575859; border-top-color: #
 
 columnview.view, treeview.view { outline: 0 solid transparent; outline-offset: 4px; }
 
-columnview.view:focus:focus-visible, treeview.view:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+columnview.view:focus:focus-visible, treeview.view:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 columnview.view:selected:focus, columnview.view:selected, treeview.view:selected:focus, treeview.view:selected { border-radius: 0; outline-color: rgba(255, 255, 255, 0.3); }
 
@@ -618,11 +610,7 @@ columnview.view:disabled, treeview.view:disabled { color: #7c675a; }
 
 columnview.view:disabled:selected, treeview.view:disabled:selected { color: #91c23c; }
 
-columnview.view:disabled:selected:backdrop, treeview.view:disabled:selected:backdrop { color: #85b036; }
-
 columnview.view.separator, treeview.view.separator { min-height: 2px; color: #575859; }
-
-columnview.view:backdrop, treeview.view:backdrop { border-left-color: #464647; border-top: #464647; }
 
 columnview.view:drop(active), treeview.view:drop(active) { box-shadow: none; }
 
@@ -648,17 +636,15 @@ columnview.view.progressbar, treeview.view.progressbar { background-color: #6699
 
 columnview.view.progressbar:selected:focus, columnview.view.progressbar:selected, treeview.view.progressbar:selected:focus, treeview.view.progressbar:selected { box-shadow: inset 0 1px rgba(255, 255, 255, 0.05); background-image: image(#323232); }
 
-columnview.view.progressbar:selected:focus:backdrop, columnview.view.progressbar:selected:backdrop, treeview.view.progressbar:selected:focus:backdrop, treeview.view.progressbar:selected:backdrop { background-color: #353535; }
-
 columnview.view.trough, treeview.view.trough { background-color: rgba(237, 240, 245, 0.1); }
 
 columnview.view.trough:selected:focus, columnview.view.trough:selected, treeview.view.trough:selected:focus, treeview.view.trough:selected { background-color: #446600; }
 
-columnview.view > header > button, treeview.view > header > button { color: #909194; background-color: #323232; font-weight: bold; text-shadow: none; box-shadow: none; }
+columnview.view > header > button, treeview.view > header > button { border: 1px solid transparent; border-right-color: #595757; border-bottom-color: #595757; border-radius: 0; padding: 0px 3px; margin: 0px; color: #909194; background-color: #323232; font-weight: bold; text-shadow: none; box-shadow: none; }
 
-columnview.view > header > button:hover, treeview.view > header > button:hover { color: #bfc1c5; box-shadow: none; transition: none; }
+columnview.view > header > button:hover, treeview.view > header > button:hover { color: #bfc1c5; }
 
-columnview.view > header > button:active, treeview.view > header > button:active { color: #EDF0F5; transition: none; }
+columnview.view > header > button:active, treeview.view > header > button:active { color: #EDF0F5; }
 
 columnview.view > header > button sort-indicator, treeview.view > header > button sort-indicator { min-height: 16px; min-width: 16px; }
 
@@ -669,12 +655,6 @@ columnview.view > header > button sort-indicator.descending, treeview.view > hea
 columnview.view button.dnd:active, columnview.view button.dnd:selected, columnview.view button.dnd:hover, columnview.view button.dnd, columnview.view header.button.dnd:active, columnview.view header.button.dnd:selected, columnview.view header.button.dnd:hover, columnview.view header.button.dnd, treeview.view button.dnd:active, treeview.view button.dnd:selected, treeview.view button.dnd:hover, treeview.view button.dnd, treeview.view header.button.dnd:active, treeview.view header.button.dnd:selected, treeview.view header.button.dnd:hover, treeview.view header.button.dnd { padding: 0 6px; color: #323232; background-image: none; background-color: #669900; border-style: none; border-radius: 0; box-shadow: inset 0 0 0 1px #323232; text-shadow: none; transition: none; }
 
 columnview.view acceleditor > label, treeview.view acceleditor > label { background-color: #669900; }
-
-columnview.view > header > button, treeview.view > header > button, columnview.view > header > button:hover, treeview.view > header > button:hover, columnview.view > header > button:active, treeview.view > header > button:active { padding: 0 6px; background-image: none; border-style: none none solid solid; border-color: #575859; border-radius: 0; text-shadow: none; }
-
-columnview.view > header > button:disabled, treeview.view > header > button:disabled { border-color: #3f3e3e; background-image: none; background-color: #493e37; color: #7c675a; }
-
-columnview.view > header > button:last-child, treeview.view > header > button:last-child { border-right-style: none; }
 
 /*************** Popovers   * */
 popover.background { background-color: transparent; font: initial; }
@@ -724,7 +704,7 @@ popover.menu accelerator:dir(ltr) { margin-left: 12px; }
 
 popover.menu accelerator:dir(rtl) { margin-right: 12px; }
 
-popover.menu check, popover.menu radio { transform: scale(0.8); border-width: 1.2px; box-shadow: none; background-image: image(transparent); color: #EDF0F5; }
+popover.menu check, popover.menu radio { transform: scale(0.8); border-width: 1.2px; box-shadow: none; background-image: image(transparent); color: #EDF0F5; border-color: #EDF0F5; }
 
 popover.menu check:hover, popover.menu radio:hover { transform: scale(0.8); border-width: 1.2px; color: #EDF0F5; box-shadow: none; background-image: image(transparent); }
 
@@ -736,9 +716,7 @@ popover.menu arrow.right, popover.menu radio.right, popover.menu check.right { m
 
 popover.menu modelbutton { min-height: 30px; min-width: 40px; padding: 0 12px; border-radius: 5px; border: 1px solid transparent; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
-popover.menu modelbutton:hover { border-color: alpha(#d1ff96,1); }
-
-popover.menu modelbutton:selected { color: #d1ff96; background-color: #669900; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+popover.menu modelbutton:hover { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border-color: alpha(#d1ff96,1); }
 
 popover.menu modelbutton:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
 
@@ -746,9 +724,9 @@ popover.menu label.title { font-weight: bold; padding: 4px 32px; }
 
 menubar { padding: 0px; }
 
-menubar > item { min-height: 16px; padding: 4px 8px; border: 1px solid transparent; }
+menubar > item { min-height: 16px; padding: 4px 8px; border: 1px solid transparent; border-radius: 3px; }
 
-menubar > item:selected { border-color: alpha(#d1ff96,1); }
+menubar > item:selected, menubar > item:hover { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border-color: alpha(#d1ff96,1); }
 
 menubar > item:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
@@ -835,7 +813,7 @@ switch:checked { color: #d1ff96; background-color: #597226; }
 
 switch:disabled { color: #7c675a; border-color: #595757; background-color: #493e37; text-shadow: none; }
 
-switch > slider { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: -1px; min-width: 24px; min-height: 24px; border: 1px solid transparent; border-radius: 50%; }
+switch > slider { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: -1px; min-width: 24px; min-height: 24px; border: 1px solid transparent; border-radius: 50%; }
 
 switch > image { color: transparent; }
 
@@ -868,7 +846,7 @@ checkbutton { border-spacing: 4px; border-radius: 3px; transition: outline-width
 
 checkbutton { outline: 0 solid transparent; outline-offset: 4px; }
 
-checkbutton:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+checkbutton:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 checkbutton.text-button { padding: 4px; }
 
@@ -931,7 +909,7 @@ row:selected progressbar > trough, row:selected scale > trough > fill, row:selec
 
 .osd progressbar > trough:disabled, .osd scale > trough > fill:disabled, .osd scale > trough:disabled { background-color: rgba(39, 75, 133, 0.5); }
 
-progressbar > trough > progress, scale > trough > highlight { border: 1px solid #6eff2b; border-radius: 3px; background-color: #3ec400; }
+progressbar > trough > progress, scale > trough > highlight { border: 1px solid #77b300; border-radius: 3px; background-color: #669900; }
 
 progressbar > trough > progress:disabled, scale > trough > highlight:disabled { background-color: #6d5b50; border-color: #7c675a; }
 
@@ -941,11 +919,7 @@ row:selected progressbar > trough > progress, row:selected scale > trough > high
 
 .osd progressbar > trough > progress:disabled, .osd scale > trough > highlight:disabled { border-color: transparent; }
 
-scale { min-height: 10px; min-width: 10px; padding: 12px; transition-property: outline, outline-width, outline-offset, outline-color; transition-duration: 300ms; animation-timing-function: ease-in-out; }
-
-scale > trough { outline: 0 solid transparent; outline-offset: 16px; }
-
-scale:focus:focus-visible > trough { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: 10px; }
+scale { min-height: 10px; min-width: 10px; padding: 12px; }
 
 scale > trough { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
@@ -959,7 +933,7 @@ scale > trough > fill:disabled { border-color: transparent; background-color: tr
 
 .osd scale > trough > fill:disabled { border-color: transparent; background-color: transparent; }
 
-scale > trough > slider { min-height: 18px; min-width: 18px; margin: -9px; color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border-width: 1px; border-style: solid; border-radius: 100%; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
+scale > trough > slider { min-height: 18px; min-width: 18px; margin: -9px; color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border-width: 1px; border-style: solid; border-radius: 100%; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
 scale > trough > slider:hover { border-color: alpha(#d1ff96,1); }
 
@@ -993,7 +967,7 @@ scale.horizontal > value.right { margin-left: 9px; }
 
 scale.horizontal.marks-after slider { border-radius: 5px 5px 100% 100%; min-width: 10px; padding: 0; margin-right: 5px; margin-left: 5px; }
 
-scale.horizontal.marks-before slider { border-radius: 100% 100% 5px 5px; min-width: 10px; padding: 0; margin-right: 5px; margin-left: 5px; }
+scale.horizontal.marks-before slider, scale.horizontal.color slider { border-radius: 100% 100% 5px 5px; min-width: 10px; padding: 0; margin-right: 5px; margin-left: 5px; }
 
 scale.vertical > marks { color: alpha(currentColor,0.55); }
 
@@ -1007,9 +981,9 @@ scale.vertical > value.top { margin-bottom: 9px; }
 
 scale.vertical > value.bottom { margin-top: 9px; }
 
-scale.vertical.marks-after slider { border-radius: 5px 100% 100% 5px; min-height: 10px; padding: 0; margin-top: 54px; margin-bottom: 5px; }
+scale.vertical.marks-after slider, scale.vertical.color:dir(ltr) slider { border-radius: 5px 100% 100% 5px; min-height: 10px; padding: 0; margin-top: 54px; margin-bottom: 5px; }
 
-scale.vertical.marks-before slider { border-radius: 100% 5px 5px 100%; min-height: 10px; padding: 0; margin-top: 5px; margin-bottom: 5px; }
+scale.vertical.marks-before slider, scale.vertical.color:dir(rtl) slider { border-radius: 100% 5px 5px 100%; min-height: 10px; padding: 0; margin-top: 5px; margin-bottom: 5px; }
 
 scale.color { min-height: 0; min-width: 0; }
 
@@ -1096,11 +1070,11 @@ levelbar > trough > block { border: 1px solid; }
 
 levelbar > trough > block.low { border-color: #f57900; background-color: #f57900; }
 
-levelbar > trough > block.high, levelbar > trough > block:not(.empty) { border-color: #6eff2b; background-color: #3ec400; }
+levelbar > trough > block.high, levelbar > trough > block:not(.empty) { border-color: #77b300; background-color: #669900; }
 
 levelbar > trough > block.full { border-color: #33d17a; background-color: #33d17a; }
 
-levelbar > trough > block.empty { background-color: #323131; border-color: #323131; }
+levelbar > trough > block.empty { background-color: #252525; border-color: #191919; }
 
 /**************** Print dialog * */
 window.dialog.print drawing { color: #EDF0F5; background: none; border: none; padding: 0; }
@@ -1141,8 +1115,6 @@ separator { background: rgba(255, 255, 255, 0.1); min-width: 1px; min-height: 1p
 /********* Lists * */
 listview, list { color: #EDF0F5; background-color: #323232; border-color: #595757; }
 
-listview:backdrop, list:backdrop { color: #c8cbcf; background-color: #353535; border-color: #545252; }
-
 listview > row, list > row { padding: 2px; }
 
 listview > row.expander, list > row.expander { padding: 0px; }
@@ -1157,11 +1129,13 @@ row { transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); border: 1px so
 
 row.activatable:hover { border-color: alpha(#d1ff96,1); }
 
-row.activatable:active, row.activatable:selected:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
+row.activatable:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
 
 row.activatable:selected, row.activatable.has-open-popup { color: #d1ff96; background-color: #669900; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 row.activatable:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
+
+.nested > row { background-color: rgba(255, 255, 255, 0.1); }
 
 columnview > listview > row { padding: 0; }
 
@@ -1176,7 +1150,7 @@ columnview.data-table > listview > row > cell { padding-top: 2px; padding-bottom
 treeexpander { border-spacing: 4px; }
 
 /******************************************************** Data Tables                                          * treeview like tables with individual focusable cells * https://gitlab.gnome.org/GNOME/gtk/-/issues/2929     * */
-columnview row:not(:selected) cell editablelabel:not(.editing):focus-within { outline: 2px solid rgba(102, 153, 0, 0.7); }
+columnview row:not(:selected) cell editablelabel:not(.editing):focus-within { outline: 2px solid #669900; }
 
 columnview row:not(:selected) cell editablelabel.editing:focus-within { outline: 2px solid #669900; }
 
@@ -1209,7 +1183,7 @@ expander-widget { transition-property: outline, outline-width, outline-offset, o
 
 expander-widget > box > title { outline: 0 solid transparent; outline-offset: 4px; }
 
-expander-widget:focus:focus-visible > box > title { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: -2px; }
+expander-widget:focus:focus-visible > box > title { outline-color: #669900; outline-width: 2px; outline-offset: -2px; }
 
 expander-widget > box > title { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), outline-offset 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); border-radius: 3px; }
 
@@ -1230,7 +1204,7 @@ calendar > grid > label.today { box-shadow: inset 0px -2px #595757; }
 
 calendar > grid > label.today:selected { box-shadow: none; }
 
-calendar > grid > label:focus { outline-color: rgba(102, 153, 0, 0.7); outline-offset: -2px; outline-width: 2px; outline-style: solid; }
+calendar > grid > label:focus { outline-color: #669900; outline-offset: -2px; outline-width: 2px; outline-style: solid; }
 
 calendar > grid > label.day-number { padding: 4px; }
 
@@ -1351,7 +1325,7 @@ colorswatch { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.9
 
 colorswatch { outline: 0 solid transparent; outline-offset: 6px; }
 
-colorswatch:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 4px; outline-offset: -2px; }
+colorswatch:focus:focus-visible { outline-color: #669900; outline-width: 4px; outline-offset: -2px; }
 
 colorswatch:drop(active), colorswatch { border-style: none; }
 
@@ -1389,7 +1363,7 @@ colorswatch#add-color-button { border-radius: 5px 0 0 5px; }
 
 colorswatch#add-color-button:only-child { border-radius: 5px; }
 
-colorswatch#add-color-button > overlay { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+colorswatch#add-color-button > overlay { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 colorswatch#add-color-button.activatable:hover > overlay { border-color: alpha(#d1ff96,1); }
 
@@ -1405,7 +1379,7 @@ plane { transition: outline-width 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), ou
 
 plane { outline: 0 solid transparent; outline-offset: 6px; }
 
-plane:focus:focus-visible { outline-color: rgba(102, 153, 0, 0.7); outline-width: 2px; outline-offset: 2px; }
+plane:focus:focus-visible { outline-color: #669900; outline-width: 2px; outline-offset: 2px; }
 
 colorchooser .popover.osd { border-radius: 5px; }
 
@@ -1451,11 +1425,11 @@ tooltip.csd { border-radius: 5px; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.7); }
 
 /********************** Touch Copy & Paste * */
 /********************** Touch Copy & Paste * */
-cursor-handle { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: rgba(102, 153, 0, 0.7); box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border: 1px solid #666464; border-radius: 100%; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: background, border, box-shadow; min-height: 18px; min-width: 10px; }
+cursor-handle { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border: 1px solid #666464; border-radius: 100%; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: background, border, box-shadow; min-height: 18px; min-width: 10px; }
 
 cursor-handle:hover { border-color: alpha(#d1ff96,1); }
 
-cursor-handle:active { border-color: #6eff2b; }
+cursor-handle:active { border-color: #77b300; }
 
 cursor-handle:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 

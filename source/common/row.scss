@@ -10,7 +10,7 @@ row {
 
     &:hover { @include button(hover); }
 
-    &:active, &:selected:active { @include button(active); }
+    &:active { @include button(active); }
 
     //&:backdrop:hover { background-color: transparent; }
 
@@ -21,4 +21,7 @@ row {
   }
 
   &:selected { @extend %selected_items; }
+  .nested > & {
+    background-color: transparentize(if($variant == 'light', black, white), 0.9);
+  }
 }

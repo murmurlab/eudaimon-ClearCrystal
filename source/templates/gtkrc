@@ -88,13 +88,12 @@ style "default" {
 
 	engine "clearlooks" {
 		colorize_scrollbar = FALSE
-		reliefstyle = 1
-		menubarstyle = 2
-		toolbarstyle = 1
+		reliefstyle = 0
+		menubarstyle = 0 # 0 = flat, 1 = sunken, 2 = flat gradient
+		toolbarstyle = 0 # 0 = flat, 1 = enable effects
 		animation = FALSE
 		radius = 3.0
-		#style can also be GLOSSY
-		style = GUMMY
+		style = GUMMY # GLOSSY, GUMMY, CLASSIC
 		# Set a hint to disable backward compatibility fallbacks.
 		hint = "use-hints"
 	}
@@ -187,8 +186,9 @@ style "button" {
 	bg[NORMAL]        = @button_bg_color
 	fg[NORMAL]        = @button_fg_color
 	bg[PRELIGHT]      = shade (1.06, @button_checked_bg_color)
+	fg[PRELIGHT]      = shade (1.06, @button_checked_fg_color)
 	bg[ACTIVE]        = @button_checked_bg_color
-	fg[ACTIVE]        = @button_checked_fg_color
+	fg[ACTIVE]        = @button_checked_fg_color #apparently it is ignored by the engine!
 }
 
 # The color is changed by the notebook_bg style, this style

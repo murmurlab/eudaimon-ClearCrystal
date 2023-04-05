@@ -598,7 +598,7 @@ button {
 		
     }
 
-    &:hover, &:checked:hover, &:active:hover { //apparently, gtk does not expose active & hover at the same time
+    &:hover, &:checked:hover, &:active:hover, &:focus, &:focus:checked { //apparently, gtk does not expose active & hover at the same time
       @include button(hover);
       -gtk-icon-effect: highlight;
     }
@@ -793,39 +793,18 @@ button {
         color: $b_color; //FIXME: does it work on the dark variant?
       }
 
-      &:hover { @include button(hover, $b_color, if(lightness($b_color)>45%, black, white)); }
+      &:hover, &:focus { @include button(hover, $b_color, if(lightness($b_color)>45%, black, white)); }
 
-      &:active,
-      &:checked { @include button(active, $b_color, if(lightness($b_color)>45%, black, white)); }
+      &:active { @include button(active, $b_color, if(lightness($b_color)>45%, black, white)); }
+      &:checked { @include button(checked, $b_color, if(lightness($b_color)>45%, black, white)); }
 
-      &:backdrop,
-      &.flat:backdrop {
-        @include button(backdrop, $b_color, if(lightness($b_color)>45%, black, white));
 
-        &:active,
-        &:checked { @include button(backdrop-active, $b_color, if(lightness($b_color)>45%, black, white)); }
-
-        &:disabled {
-          @include button(backdrop-insensitive);
-
-          &:active,
-          &:checked { @include button(backdrop-insensitive-active, $b_color, if(lightness($b_color)>45%, black, white)); }
-        }
-      }
-
-      &.flat {
-        &:backdrop, &:disabled, &:backdrop:disabled {
-          @include button(undecorated);
-
-          color: transparentize($b_color, 0.2);
-        }
-      }
 
       &:disabled {
         @include button(insensitive);
 
         &:active,
-        &:checked { @include button(insensitive-active, $b_color, white); }
+        &:checked { @include button(insensitive-active, $b_color, if(lightness($b_color)>45%, black, white)); }
       }
 
       .osd & {
@@ -941,20 +920,20 @@ button {
 
     $_border_bg: linear-gradient(to top, $alt-borders-color 25%, $borders-color 50%);
 
-    &:not(.flat):not(.osd):not(:checked):not(:active):not(:disabled):not(:backdrop) {
-      @include button(normal);//, $backimage: $_border_bg);
+    //&:not(.flat):not(.osd):not(:checked):not(:active):not(:disabled):not(:backdrop) {
+    //  @include button(normal);//, $backimage: $_border_bg);
 
       //border-color: transparent;
-    }
+    //}
 
-    &:hover:not(.osd):not(:checked):not(:active):not(:disabled):not(:backdrop) {
-      @include button(hover);//, $backimage: $_border_bg);
+    //&:hover:not(.osd):not(:checked):not(:active):not(:disabled):not(:backdrop) {
+    //  @include button(hover);//, $backimage: $_border_bg);
 
       //border-color: transparent;
-    }
+    //}
 
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+    //background-origin: padding-box, border-box;
+    //background-clip: padding-box, border-box;
   }
   &.radio {
     border-radius: 9999px;
@@ -1156,10 +1135,14 @@ modelbutton.flat,
   border-radius: $button_radius;
   outline-offset: -2px;
   border: 1px solid transparent;
+  transition: $button_transition;
 
   &:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %undecorated_button;}
 
-  &:hover { @include button(hover); }
+  &:hover { 
+    @include button(normal);  
+    @include button(hover);
+   }
 
   &:selected { @extend %selected_items; }
 }
@@ -2046,13 +2029,7 @@ treeview.view {
       }
     }
 
-    &:backdrop {
-      @if $variant == 'light' { color: $backdrop_base_color; }
 
-      @else { border-color: $backdrop_base_color; }
-      background-image: none;
-      box-shadow: none;
-    }
   }
 
   &.trough { // progress bar trough in treeviews
@@ -2072,8 +2049,13 @@ treeview.view {
     button {
       $_column_header_color: mix($fg_color, $base_color, 50%);
 
-      @extend %column_header_button;
-
+      @extend %button;
+      border: 1px solid transparent;
+      border-right-color: $borders_color;
+      border-bottom-color: $borders_color;
+      border-radius: 0;
+      padding: 0px 3px;
+      margin: 0px;
       color: $_column_header_color;
       background-color: $base_color;
       font-weight: bold;
@@ -2081,18 +2063,18 @@ treeview.view {
       box-shadow: none;
 
       &:hover {
-        @extend %column_header_button;
+        //@extend %column_header_button;
 
         color: mix($_column_header_color, $fg_color, 50%);
-        box-shadow: none;
-        transition: none; //I shouldn't need this
+        //box-shadow: none;
+        //transition: none; //I shouldn't need this
       }
 
       &:active {
-        @extend %column_header_button;
+        //@extend %column_header_button;
 
         color: $fg_color;
-        transition: none; //I shouldn't need this
+        //transition: none; //I shouldn't need this
       }
     }
   }
@@ -2165,6 +2147,7 @@ menubar,
     min-height: 16px;
     padding: 4px 8px;
     border: 1px solid transparent;
+    border-radius: $button_radius;
     transition: $button_transition;
 
 
@@ -2176,7 +2159,10 @@ menubar,
       }
     }
 
-    &:hover { @include button(hover); }
+    &:hover { 
+      @include button(normal);  
+      @include button(hover);
+    }
     &:disabled { @include button(insensitive); }
     &:active {@include button(active);}
 
@@ -2212,9 +2198,14 @@ menu,
     padding: 4px 6px;
     text-shadow: none;
     border: 1px solid transparent;
+    border-radius: $button_radius;
     transition: $button_transition;
 
-    &:hover { @include button(hover); }
+    &:hover { 
+      
+      @include button(normal); 
+      @include button(hover);
+    }
     &:disabled { @include button(insensitive); }
     &:active {@include button(active);}
 
@@ -2950,7 +2941,7 @@ scale {
     //&.fine-tune indicator { min-height: ($_marks_length - 3px); }
     &.marks-after {
     	slider{ border-radius: 5px 5px 100% 100%; min-width: 10px; padding: 0; margin-right: 5px; margin-left:5px;}}
-    &.marks-before {slider{ border-radius: 100% 100% 5px 5px;min-width: 10px;padding: 0;margin-right: 5px; margin-left:5px;}}
+    &.marks-before, &.color {slider{ border-radius: 100% 100% 5px 5px;min-width: 10px;padding: 0;margin-right: 5px; margin-left:5px;}}
   }
 
   &.vertical {
@@ -2961,8 +2952,8 @@ scale {
 
     //&.fine-tune indicator { min-width: ($_marks_length - 3px); }
     
-    &.marks-after {slider{ border-radius: 5px 100% 100% 5px; min-height: 10px;padding: 0;margin-top: 5px; margin-bottom:5px;}}
-    &.marks-before {slider{ border-radius: 100% 5px 5px 100%; min-height: 10px;padding: 0;margin-top: 5px; margin-bottom:5px;}}
+    &.marks-after, &.color:dir(ltr) {slider{ border-radius: 5px 100% 100% 5px; min-height: 10px;padding: 0;margin-top: 5px; margin-bottom:5px;}}
+    &.marks-before, &.color:dir(rtl) {slider{ border-radius: 100% 5px 5px 100%; min-height: 10px;padding: 0;margin-top: 5px; margin-bottom:5px;}}
   }
 
 	// Old warning to help locate where this madness used to be. I've used a much saner approach to marked sliders, IMHO, without assets.
@@ -4048,11 +4039,11 @@ button.titlebutton {
       padding-right: 12px;
       padding-left: 12px;
       &:not(:backdrop) {
-        $close_button_bg: desaturate(darken($error_color,15%),15%);
+        $close_button_bg: desaturate(mix($error_color, $titlebar_active_bg),15%);
         @include button(normal, $close_button_bg);//, white, none, radial-gradient(circle at bottom, rgba(255, 255, 0, 0.5), rgba(255, 255, 0, 0)));
         &:hover {
           @include button(hover, $close_button_bg);
-          border-color: mix($close_button_bg, $button_fg);
+          //border-color: mix($close_button_bg, $button_fg);
         }
         &:active  {@include button(active, $close_button_bg);}
       }
