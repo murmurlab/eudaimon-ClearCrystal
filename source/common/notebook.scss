@@ -98,6 +98,17 @@ notebook {
       outline-color: transparent;
       margin: 3px;
 
+      &.reorderable-page {
+        @include draggable_bg_image($button_bg);
+        &, &:dir(ltr) {
+          background-position: left;
+          padding-left: 1rem;
+        }
+        &:dir(rtl) {
+          background-position: right;
+          padding-right: 1rem;
+        }
+      }
 
       button.flat {
         //&:hover { color: currentColor; }

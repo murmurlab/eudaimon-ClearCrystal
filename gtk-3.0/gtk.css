@@ -779,6 +779,12 @@ notebook > header > tabs > arrow:disabled { color: #7c675a; border-color: transp
 
 notebook > header tabs > tab { border-radius: 9999px; outline-color: transparent; margin: 3px; }
 
+notebook > header tabs > tab.reorderable-page { background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
+
+notebook > header tabs > tab.reorderable-page, notebook > header tabs > tab.reorderable-page:dir(ltr) { background-position: left; padding-left: 1rem; }
+
+notebook > header tabs > tab.reorderable-page:dir(rtl) { background-position: right; padding-right: 1rem; }
+
 notebook > header tabs > tab button.flat { border-radius: 9999px; padding: 1px; margin: 2px; }
 
 notebook > header tabs > tab button.flat:last-child { margin-left: 4px; margin-right: -4px; }

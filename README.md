@@ -17,7 +17,7 @@ There are a few available color themes already, both dark and light.
 
 Included themes:
 
-- GTK: gtk2, gtk3, gtk4
+- GTK: gtk2, gtk3, gtk4 (gtk2 is not really flat, but...)
 - xfwm4 (not really matching, maybe just "good enough").
 - Cinnamon, Gnome-Shell, chrome made with Oomox/Themix using Materia (these do not adapt to color themes other than the original one).
 
