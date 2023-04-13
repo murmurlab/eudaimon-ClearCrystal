@@ -212,7 +212,7 @@ treeview entry.flat:focus, treeview entry:focus { border-color: #669900; }
 @keyframes needs_attention { from { background-image: -gtk-gradient(radial, center center, 0, center center, 0.01, to(#f57900), to(transparent)); }
   to { background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(#f57900), to(transparent)); } }
 
-button.titlebutton, scrollbar slider, expander title > arrow, notebook > header tabs > tab, notebook > header > tabs > arrow, treeview.view header button, modelbutton.flat arrow, button { min-height: 24px; min-width: 16px; padding: 2px 6px; border: 1px solid; border-radius: 3px; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: 1px; color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+scrollbar slider, expander title > arrow, notebook > header tabs > tab, notebook > header > tabs > arrow, treeview.view header button, modelbutton.flat arrow, button { min-height: 24px; min-width: 16px; padding: 2px 6px; border: 1px solid; border-radius: 3px; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: 1px; color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 button.sidebar-button, scrollbar slider.flat:not(:hover):not(:active):not(:checked), expander title > arrow.flat:not(:hover):not(:active):not(:checked), notebook > header tabs > tab.flat:not(:hover):not(:active):not(:checked), notebook > header > tabs > arrow.flat:not(:hover):not(:active):not(:checked), modelbutton.flat arrow.flat:not(:hover):not(:active):not(:checked), button.flat:not(:hover):not(:active):not(:checked) { border-color: transparent; background-color: transparent; background-image: none; box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; }
 
@@ -226,7 +226,7 @@ scrollbar slider:checked, expander title > arrow:checked, notebook > header tabs
 
 scrollbar slider:disabled, expander title > arrow:disabled, notebook > header tabs > tab:disabled, notebook > header > tabs > arrow:disabled, treeview.view header button:disabled, modelbutton.flat arrow:disabled, button:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
-scrollbar slider:disabled:active, scrollbar slider:disabled:checked, expander title > arrow:disabled:active, notebook > header tabs > tab:disabled:active, notebook > header > tabs > arrow:disabled:active, modelbutton.flat arrow:disabled:active, expander title > arrow:disabled:checked, notebook > header tabs > tab:disabled:checked, notebook > header > tabs > arrow:disabled:checked, modelbutton.flat arrow:disabled:checked, button:disabled:active, button:disabled:checked { color: #7c675a; background-color: #4d4c2f; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
+scrollbar slider:disabled:active, scrollbar slider:disabled:checked, expander title > arrow:disabled:active, notebook > header tabs > tab:disabled:active, notebook > header > tabs > arrow:disabled:active, modelbutton.flat arrow:disabled:active, expander title > arrow:disabled:checked, notebook > header tabs > tab:disabled:checked, notebook > header > tabs > arrow:disabled:checked, modelbutton.flat arrow:disabled:checked, button:disabled:active, button:disabled:checked { color: #7c675a; background-color: #4f502c; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
 
 scrollbar slider.image-button, expander title > arrow.image-button, notebook > header tabs > tab.image-button, notebook > header > tabs > arrow.image-button, treeview.view header button.image-button, modelbutton.flat arrow.image-button, button.image-button { min-width: 24px; padding-left: 2px; padding-right: 2px; }
 
@@ -290,7 +290,7 @@ expander title > arrow.suggested-action:checked, notebook > header tabs > tab.su
 
 expander title > arrow.suggested-action:disabled, notebook > header tabs > tab.suggested-action:disabled, notebook > header > tabs > arrow.suggested-action:disabled, modelbutton.flat arrow.suggested-action:disabled, button.suggested-action:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
-expander title > arrow.suggested-action:disabled:active, notebook > header tabs > tab.suggested-action:disabled:active, notebook > header > tabs > arrow.suggested-action:disabled:active, modelbutton.flat arrow.suggested-action:disabled:active, expander title > arrow.suggested-action:disabled:checked, notebook > header tabs > tab.suggested-action:disabled:checked, notebook > header > tabs > arrow.suggested-action:disabled:checked, modelbutton.flat arrow.suggested-action:disabled:checked, button.suggested-action:disabled:active, button.suggested-action:disabled:checked { color: #7c675a; background-color: #4d4c2f; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
+expander title > arrow.suggested-action:disabled:active, notebook > header tabs > tab.suggested-action:disabled:active, notebook > header > tabs > arrow.suggested-action:disabled:active, modelbutton.flat arrow.suggested-action:disabled:active, expander title > arrow.suggested-action:disabled:checked, notebook > header tabs > tab.suggested-action:disabled:checked, notebook > header > tabs > arrow.suggested-action:disabled:checked, modelbutton.flat arrow.suggested-action:disabled:checked, button.suggested-action:disabled:active, button.suggested-action:disabled:checked { color: #7c675a; background-color: #4f502c; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
 
 .osd expander title > arrow.suggested-action:hover, expander .osd title > arrow.suggested-action:hover, .osd notebook > header tabs > tab.suggested-action:hover, notebook > header .osd tabs > tab.suggested-action:hover, .osd notebook > header > tabs > arrow.suggested-action:hover, .osd modelbutton.flat arrow.suggested-action:hover, modelbutton.flat .osd arrow.suggested-action:hover, .osd button.suggested-action:hover { border-color: alpha(#d1ff96,1); }
 
@@ -310,7 +310,7 @@ expander title > arrow.destructive-action:checked, notebook > header tabs > tab.
 
 expander title > arrow.destructive-action:disabled, notebook > header tabs > tab.destructive-action:disabled, notebook > header > tabs > arrow.destructive-action:disabled, modelbutton.flat arrow.destructive-action:disabled, button.destructive-action:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
-expander title > arrow.destructive-action:disabled:active, notebook > header tabs > tab.destructive-action:disabled:active, notebook > header > tabs > arrow.destructive-action:disabled:active, modelbutton.flat arrow.destructive-action:disabled:active, expander title > arrow.destructive-action:disabled:checked, notebook > header tabs > tab.destructive-action:disabled:checked, notebook > header > tabs > arrow.destructive-action:disabled:checked, modelbutton.flat arrow.destructive-action:disabled:checked, button.destructive-action:disabled:active, button.destructive-action:disabled:checked { color: #7c675a; background-color: #4d4c2f; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
+expander title > arrow.destructive-action:disabled:active, notebook > header tabs > tab.destructive-action:disabled:active, notebook > header > tabs > arrow.destructive-action:disabled:active, modelbutton.flat arrow.destructive-action:disabled:active, expander title > arrow.destructive-action:disabled:checked, notebook > header tabs > tab.destructive-action:disabled:checked, notebook > header > tabs > arrow.destructive-action:disabled:checked, modelbutton.flat arrow.destructive-action:disabled:checked, button.destructive-action:disabled:active, button.destructive-action:disabled:checked { color: #7c675a; background-color: #4f502c; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
 
 .osd expander title > arrow.destructive-action:hover, expander .osd title > arrow.destructive-action:hover, .osd notebook > header tabs > tab.destructive-action:hover, notebook > header .osd tabs > tab.destructive-action:hover, .osd notebook > header > tabs > arrow.destructive-action:hover, .osd modelbutton.flat arrow.destructive-action:hover, modelbutton.flat .osd arrow.destructive-action:hover, .osd button.destructive-action:hover { border-color: alpha(#d1ff96,1); }
 
@@ -360,7 +360,7 @@ stacksidebar row.needs-attention > label:dir(rtl), expander title.stack-switcher
 
 .inline-toolbar toolbutton > button:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
-.inline-toolbar toolbutton > button:disabled:active, .inline-toolbar toolbutton > button:disabled:checked { color: #7c675a; background-color: #4d4c2f; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
+.inline-toolbar toolbutton > button:disabled:active, .inline-toolbar toolbutton > button:disabled:checked { color: #7c675a; background-color: #4f502c; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
 
 .inline-toolbar toolbutton > button:backdrop { background-image: none; }
 
@@ -512,13 +512,19 @@ searchbar > revealer > box { margin: -6px; padding: 6px; }
 .inline-toolbar:backdrop, searchbar > revealer > box:backdrop, .location-bar:backdrop { border-color: #545252; background-color: #464545; box-shadow: none; transition: 200ms ease-out; }
 
 /*************** Header bars * */
-.titlebar:not(headerbar), headerbar { padding: 0 6px; min-height: 40px; border-width: 0 0 1px; border-style: solid; border-color: #6d6c6c; border-radius: 0; color: #d1ff96; background: #507800 image(#507800); /* Darken switchbuttons for headerbars. issue #1588 */ }
+.titlebar:not(headerbar), headerbar { padding: 0 6px; min-height: 40px; border-width: 0 0 1px; border-style: solid; border-color: #6d6c6c; border-radius: 0; color: #d1ff96; background: #365200 image(#365200); /* Darken switchbuttons for headerbars. issue #1588 */ }
 
 .titlebar:backdrop:not(headerbar), headerbar:backdrop { border-color: #545252; background: #3f3e3e image(#3f3e3e); color: #EDF0F5; transition: 200ms ease-out; }
 
 .titlebar:not(headerbar) .title, headerbar .title { padding-left: 12px; padding-right: 12px; font-weight: bold; }
 
 .titlebar:not(headerbar) .subtitle, headerbar .subtitle { font-size: smaller; padding-left: 12px; padding-right: 12px; }
+
+.titlebar:not(headerbar) button, headerbar button { color: #d1ff96; background-color: #46630f; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+
+.titlebar:not(headerbar) button:backdrop:not(:checked), headerbar button:backdrop:not(:checked) { color: #EDF0F5; background-color: #505050; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+
+.titlebar:not(headerbar) button:backdrop:not(:checked):hover, headerbar button:backdrop:not(:checked):hover { border-color: alpha(#d1ff96,1); }
 
 .selection-mode .titlebar:not(headerbar), .selection-mode.titlebar:not(headerbar), .selection-mode headerbar, headerbar.selection-mode { color: #d1ff96; border-color: #86e4b0; background: #33d17a image(#33d17a); }
 
@@ -546,7 +552,7 @@ searchbar > revealer > box { margin: -6px; padding: 6px; }
 
 .selection-mode .titlebar:not(headerbar) button:disabled, .selection-mode.titlebar:not(headerbar) button:disabled, .selection-mode headerbar button:disabled, headerbar.selection-mode button:disabled { color: #7c675a; border-color: transparent; background-color: #493e37; background-image: none; text-shadow: none; -gtk-icon-shadow: none; }
 
-.selection-mode .titlebar:not(headerbar) button:disabled:active, .selection-mode .titlebar:not(headerbar) button:disabled:checked, .selection-mode.titlebar:not(headerbar) button:disabled:active, .selection-mode.titlebar:not(headerbar) button:disabled:checked, .selection-mode headerbar button:disabled:active, .selection-mode headerbar button:disabled:checked, headerbar.selection-mode button:disabled:active, headerbar.selection-mode button:disabled:checked { color: #7c675a; background-color: #4d4c2f; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
+.selection-mode .titlebar:not(headerbar) button:disabled:active, .selection-mode .titlebar:not(headerbar) button:disabled:checked, .selection-mode.titlebar:not(headerbar) button:disabled:active, .selection-mode.titlebar:not(headerbar) button:disabled:checked, .selection-mode headerbar button:disabled:active, .selection-mode headerbar button:disabled:checked, headerbar.selection-mode button:disabled:active, headerbar.selection-mode button:disabled:checked { color: #7c675a; background-color: #4f502c; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; }
 
 .selection-mode .titlebar:not(headerbar) button.suggested-action, .selection-mode.titlebar:not(headerbar) button.suggested-action, .selection-mode headerbar button.suggested-action, headerbar.selection-mode button.suggested-action { color: #EDF0F5; background-color: #4e584d; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); border-color: #86e4b0; }
 
@@ -1449,21 +1455,13 @@ messagedialog.csd decoration { border-radius: 6px; box-shadow: 0 1px 5px rgba(0,
 
 .solid-csd decoration:backdrop { box-shadow: inset 0 0 0 3px #3f3e3e, inset 0 1px rgba(237, 240, 245, 0.07), 0 3px 5px rgba(0, 0, 0, 0.7); }
 
-button.titlebutton:not(.appmenu) { padding: 5px; margin: 0 2px; min-width: 0; min-height: 0; color: #EDF0F5; background-color: #507800; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); text-shadow: 0 0 2px #303030; }
+button.titlebutton:not(.appmenu) { padding: 5px; margin: 0 2px; min-width: 0; min-height: 0; }
 
-button.titlebutton:not(.appmenu):hover { border-color: alpha(#d1ff96,1); }
-
-button.titlebutton:not(.appmenu):active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
-
-button.titlebutton:not(.appmenu):backdrop { color: #EDF0F5; background-color: #3f3e3e; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); background-image: none; text-shadow: 0 0 2px #303030; }
-
-button.titlebutton:not(.appmenu):backdrop:hover { border-color: alpha(#d1ff96,1); }
-
-button.titlebutton:not(.appmenu):backdrop:active { box-shadow: 0 0 3px 2px #669900; transition: 50ms; }
+button.titlebutton:not(.appmenu):backdrop { background-image: none; }
 
 button.titlebutton.close { padding-right: 12px; padding-left: 12px; }
 
-button.titlebutton.close:not(:backdrop) { color: #EDF0F5; background-color: #833e0b; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
+button.titlebutton.close:not(:backdrop) { color: #EDF0F5; background-color: #772d0a; border-color: transparent; outline-color: #669900; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.4); }
 
 button.titlebutton.close:not(:backdrop):hover { border-color: alpha(#d1ff96,1); }
 

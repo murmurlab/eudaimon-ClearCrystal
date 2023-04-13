@@ -1436,7 +1436,7 @@ windowcontrols {
   }
 
   button {
-    @extend %button_basic;
+    //@extend %button_basic;
 
     //&:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %button_basic_flat;}
 
@@ -1447,24 +1447,25 @@ windowcontrols {
     //margin: 0 2px;
     min-width: 0;
     //min-height: 0;
-    @include button(normal, $titlebar_active_bg, white);
+    //@include button(normal, $titlebar_active_bg, white);
     //text-shadow: 0 0 2px #303030;
     //-gtk-icon-shadow: 0 0 2px #303030;
     &:hover {
       //special case hover colors inside a headerbar
-     @include button(hover, $titlebar_active_bg, white);//;button(undecorated-hover,$c:darken($headerbar_bg_color,6%));
+     //@include button(hover, $titlebar_active_bg, white);//;button(undecorated-hover,$c:darken($headerbar_bg_color,6%));
     }
     &:active,
-    &:checked { @include button(active, $titlebar_active_bg, white);;//button(undecorated-active,$c:darken($headerbar_bg_color,10%));
+    &:checked { 
+      //@include button(active, $titlebar_active_bg, white);//button(undecorated-active,$c:darken($headerbar_bg_color,10%));
     	}
-    &:backdrop {
-      @include button(normal, $titlebar_backdrop_bg, white);
-      background-image: none;
+    //&:backdrop {
+      //@include button(normal, $titlebar_backdrop_bg, white);
+      //background-image: none;
       //text-shadow: 0 0 2px #303030;
       //-gtk-icon-shadow: 0 0 2px #303030;
-      &:hover {@include button(hover, $titlebar_backdrop_bg, white);}
-      &:active  {@include button(active, $titlebar_backdrop_bg, white);}
-    }
+      //&:hover {@include button(hover, $titlebar_backdrop_bg, white);}
+      //&:active  {@include button(active, $titlebar_backdrop_bg, white);}
+    //}
     &.close {
 
       //background-color: $error_color; color: white;
@@ -1525,7 +1526,15 @@ windowhandle {
   }
 
   /* Darken switchbuttons for headerbars. issue #1588 */ //removed
-
+  button {
+    $button_headerbar_bg: mix($titlebar_active_fg, $titlebar_active_bg, 10%);
+    @include button(normal, $button_headerbar_bg, $titlebar_active_fg);
+    &:backdrop:not(:checked) {
+      $button_headerbar_bd_bg: mix($titlebar_backdrop_fg, $titlebar_backdrop_bg, 10%);
+      @include button(normal, $button_headerbar_bd_bg, $titlebar_backdrop_fg);
+      &:hover { @include button(hover, $button_headerbar_bd_bg, $titlebar_backdrop_fg);}
+    }
+  }
 
   // squared corners when the window is maximized, tiled, or fullscreen
   .tiled &,
@@ -1583,6 +1592,10 @@ headerbar {
       border-spacing: 6px;
     }
   }
+
+
+  
+
 
   // add vertical margins to common widget on the headerbar to avoid them spanning the whole height
   entry,

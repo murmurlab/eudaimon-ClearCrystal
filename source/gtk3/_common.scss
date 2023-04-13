@@ -1581,6 +1581,15 @@ headerbar {
 
   /* Darken switchbuttons for headerbars. issue #1588 */ //removed
 
+  button {
+    $button_headerbar_bg: mix($titlebar_active_fg, $titlebar_active_bg, 10%);
+    @include button(normal, $button_headerbar_bg, $titlebar_active_fg);
+    &:backdrop:not(:checked) {
+      $button_headerbar_bd_bg: mix($titlebar_backdrop_fg, $titlebar_backdrop_bg, 10%);
+      @include button(normal, $button_headerbar_bd_bg, $titlebar_backdrop_fg);
+      &:hover { @include button(hover, $button_headerbar_bd_bg, $titlebar_backdrop_fg);}
+    }
+  }
 
   .selection-mode &,
   &.selection-mode {
@@ -4007,7 +4016,7 @@ decoration {
 
 // Window Close button
 button.titlebutton {
-  @extend %button_basic;
+  //@extend %button_basic;
 
   //&:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %button_basic_flat;}
 
@@ -4019,18 +4028,18 @@ button.titlebutton {
     margin: 0 2px;
     min-width: 0;
     min-height: 0;
-    @include button(normal, $titlebar_active_bg);//, white);
-    text-shadow: 0 0 2px #303030;
+    //@include button(normal, $titlebar_active_bg, $titlebar_active_fg);//, white);
+    //text-shadow: 0 0 2px #303030;
     //-gtk-icon-shadow: 0 0 2px #303030;
-    &:hover {@include button(hover, $titlebar_active_bg);}//, white);}
-    &:active  {@include button(active, $titlebar_active_bg);}//, white);}
+    //&:hover {@include button(hover, $titlebar_active_bg, $titlebar_active_fg);}//, white);}
+    //&:active  {@include button(active, $titlebar_active_bg, $titlebar_active_fg);}//, white);}
     &:backdrop {
-      @include button(normal, $titlebar_backdrop_bg);//, white);
+      //@include button(normal, $titlebar_backdrop_bg, $titlebar_backdrop_fg);//, white);
       background-image: none;
-      text-shadow: 0 0 2px #303030;
+      //text-shadow: 0 0 2px #303030;
       //-gtk-icon-shadow: 0 0 2px #303030;
-      &:hover {@include button(hover, $titlebar_active_bg);}//, white);}
-      &:active  {@include button(active, $titlebar_active_bg);}//, white);}
+      //&:hover {@include button(hover, $titlebar_active_bg, $titlebar_backdrop_fg);}//, white);}
+      //&:active  {@include button(active, $titlebar_active_bg, $titlebar_backdrop_fg);}//, white);}
     }
   }
 	&.close {

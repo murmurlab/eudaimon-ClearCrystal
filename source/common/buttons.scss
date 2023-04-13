@@ -145,7 +145,7 @@ $_default_button_c: $button_bg;
  	 // insensitive pushed button
   	//
   		color: $insensitive_fg_color;
-  		background-color: mix($insensitive_bg_color, $button_checked_bg, 85%);
+  		background-color: mix($insensitive_bg_color, $button_checked_bg, 80%);
 		border-color: transparent;//mix($insensitive_fg_color, $insensitive_bg_color, 50%);
 		text-shadow: none;
 		-gtk-icon-shadow: none;
