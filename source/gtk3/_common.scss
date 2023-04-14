@@ -2294,7 +2294,7 @@ popover.background {
   }
 
   .csd & {
-    $_popover_border: if($variant=='light', transparentize(black, 0.77), transparentize(black, 0.25));
+    $_popover_border: transparentize($fg_color,0.5); //if($variant=='light', transparentize(black, 0.77), transparentize(white, 0.77));
 
     background-clip: padding-box;
     border-color: $_popover_border;
@@ -2610,7 +2610,7 @@ radio {
                         (":backdrop", "backdrop"),
                         (":backdrop:disabled", 'backdrop-insensitive') {
       &#{$state} {
-        @include check($t, $_c);
+        @include check($t, $_c, $button_fg);
       }
     }
   }

@@ -20,12 +20,13 @@
     background-clip: if($checked, border-box, padding-box);
     background-image: linear-gradient(to bottom, lighten($c, 5%) 20%, $c 90%);
     border-color: $_border_color;
-    box-shadow: 0 1px transparentize(black, 0.95);
+    //box-shadow: 0 1px transparentize(black, 0.95);
     color: $tc;
   }
 
   @if $t==hover {
     background-image: if($c == white, image(darken($c, 5%)), linear-gradient(to bottom, lighten($c, 9%) 10%, lighten($c, 4%) 90%));
+    box-shadow: 0 0 0 1px currentColor ;
   }
 
   @if $t==active {

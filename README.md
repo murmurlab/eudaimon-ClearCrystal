@@ -24,14 +24,37 @@ Included themes:
 
 Big previews:
 
-![full desktop preview that includes gtk2, gtk3 and gtk4](previews/gtk3-gtk4-gtk2-desktop.png "Includes gtk2, gtk3 and gtk4")
-
-![gtk3 widget page 2](previews/gtk3wf-2.png)
+![new default theme](previews/dark-ClearCrystal-neutral.png)
 
 ![gtk3 widget page 3](previews/gtk3wf-3.png)
 
-![gtk3 widget page 1 scheme Clear-Crystal-neutral](previews/scheme-ClearCrystal-neutral.png)
+![full desktop preview that includes gtk2, gtk3 and gtk4](previews/gtk3-gtk4-gtk2-desktop.png "Includes gtk2, gtk3 and gtk4")
 
-![gtk3 widget page 1 scheme-ClearCrystal_less_dark](previews/scheme-ClearCrystal_less_dark.png)
-
-![gtk3 widget page 1 scheme-LightBlue](previews/scheme-LightBlue.png)
+![color theme preview](previews/scheme-LightBlue.png)
+![color theme preview](previews/dark-adwaita.png)
+![color theme preview](previews/dark-adwaita-yaro.png)
+![color theme preview](previews/dark-ClearCrystal-less_dark.png)
+![color theme preview](previews/dark-ClearCrystal-neutral.png)
+![color theme preview](previews/dark-ClearCrystal.png)
+![color theme preview](previews/dark-debian.png)
+![color theme preview](previews/dark-forest.png)
+![color theme preview](previews/dark-KvCyan.png)
+![color theme preview](previews/dark-matrix.png)
+![color theme preview](previews/dark-Pandora.png)
+![color theme preview](previews/dark-red.png)
+![color theme preview](previews/dark-yellow.png)
+![color theme preview](previews/gtk3-gtk4-gtk2-desktop.png)
+![color theme preview](previews/gtk3wf-2.png)
+![color theme preview](previews/gtk3wf-3.png)
+![color theme preview](previews/gtk4wf-1.png)
+![color theme preview](previews/light-adwaita.png)
+![color theme preview](previews/light-blue.png)
+![color theme preview](previews/light-ClearCrystal.png)
+![color theme preview](previews/light-debian.png)
+![color theme preview](previews/light-greenyellow.png)
+![color theme preview](previews/light-Skewaita.png)
+![color theme preview](previews/light-turquoise.png)
+![color theme preview](previews/logo.png)
+![color theme preview](previews/scheme-ClearCrystal_less_dark.png)
+![color theme preview](previews/scheme-ClearCrystal-neutral.png)
+![color theme preview](previews/scheme-LightBlue.png)

@@ -7,24 +7,24 @@
 #  2. go up one directory, to "source", and execute "./compile.sh light" or "./compile.sh dark" depending on whether the theme is light or dark
 
 
-# Soil colors: dark gray, with green accents, readable and easy on the eyes
+# KvCyan: dark cyan, with brighter cyan accents, readable and easy on the eyes, based on Kvantum's KvCyan theme.
 
 vwindow_fg="#ffffff"
-vwindow_bg="#6d6d6d"
+vwindow_bg="#344d5b"
 vtext_widget_fg="#ffffff"
-vtext_widget_bg="#555555"
+vtext_widget_bg="#232332"
 
-vselected_fg="#d1ff96"
-vselected_bg="#669900"
+vselected_fg="#ffffff"
+vselected_bg="#006d8c"
 
 vbutton_fg=$vtext_widget_fg
-vbutton_bg="#5f6c5e"
+vbutton_bg="#2e404a"
 vbutton_checked_bg=$vselected_bg
 vbutton_checked_fg=$vselected_fg
 
 
-vdisabled_fg="#c0977e"
-vdisabled_bg="#685c56"
+vdisabled_fg="#A7A7A7"
+vdisabled_bg="#30363A"
 
 # Usually an automatic fg color on these backgrounds should check this value!
 
@@ -34,18 +34,18 @@ vsuccessc="#33d17a"
 
 
 vtitlebar_active_fg=$vselected_fg
-vtitlebar_active_bg="#507800"
+vtitlebar_active_bg="#344d5b"
 
 vtitlebar_backdrop_fg=$vwindow_fg
 vtitlebar_backdrop_bg=$vwindow_bg
 
-vhint_fg="#66cbec"
-vhint_bg="#203d79"
+vhint_fg="#76D5F5"
+vhint_bg="#003553"
 
 vosd_fg=$vhint_fg
 vosd_bg=$vhint_bg
 
-vlink_fg="#99c1f1"
+vlink_fg="#99A2F1"
 vlink_visited_fg="#dc8add"
 
 vbutton_radius="0px"

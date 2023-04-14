@@ -82,7 +82,7 @@ $_default_button_c: $button_bg;
 	//
 	// hovered button
 	//
-		border-color: gtkalpha($button_checked_fg, 1);
+		border-color: currentColor; //gtkalpha($button_checked_fg, 1);
 	}
 
 	
@@ -94,7 +94,7 @@ $_default_button_c: $button_bg;
 	  //color: $button_checked_fg;
 	  //background-color: $button_checked_bg;
 	  @include _shadows(shadow(glow, $selected_bg_color));
-	  transition: 50ms;
+	  //transition: 50ms;
 	}
 	
 	@else if ($t==checked-active ) {
@@ -139,6 +139,8 @@ $_default_button_c: $button_bg;
   		background-image: if($backimage==null, none, $backimage);
 		text-shadow: none;
 		-gtk-icon-shadow: none;
+		@include _shadows(shadow(insensitive));
+
   	}
   	@else if $t==insensitive-active {
   	  //
@@ -149,6 +151,7 @@ $_default_button_c: $button_bg;
 		border-color: transparent;//mix($insensitive_fg_color, $insensitive_bg_color, 50%);
 		text-shadow: none;
 		-gtk-icon-shadow: none;
+		@include _shadows(shadow(insensitive));
   	}
   	
   	@else if $t==backdrop  {

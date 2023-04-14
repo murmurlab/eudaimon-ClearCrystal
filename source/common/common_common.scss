@@ -46,13 +46,15 @@ $tab_radius: $button_radius;
 						transparentize(white, if($var == 'light',0.7,0.85)) );
 }
 
-@function shadow($t:normal, $c:transparentize($shadow_hard_color, 0.6)) {
+@function shadow($t:normal, $c:transparentize($shadow_hard_color, if($variant == 'light', 0.6, 0.3))) {
   @if $t==active or $t==transparent {
     @return 0 0 0 0 transparent;
   } @else if $t==glow {
     @return 0 0 3px 2px $c;  
   } @else if $t==glow-small {
       @return 0 0 1px 1px $c;
+  } @else if $t==disabled or $t==insensitive {
+    @return 0px 1px 3px -1px $c;
   } @else  {
     @return 0px 1px 3px 0 $c;
   }

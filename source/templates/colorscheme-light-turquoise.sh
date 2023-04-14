@@ -1,13 +1,13 @@
 #! /bin/bash
 
-# This file contains a color scheme for Light Blue scheme
+# This file contains a color scheme for GlossyApertures theme
 # To use it, follow these steps:
 #  1. execute ./use_scheme.sh <this_file_name>
 #     (this processes templates to create some files, which are then copyied to their respective source directory) 
 #  2. go up one directory, to "source", and execute "./compile.sh light" or "./compile.sh dark" depending on whether the theme is light or dark
 
 
-# GlossyApertures: light, with grayish tones and blueish cyan accents, easy on the eyes
+# Light Turquoise: light, with grayish tones and turquoise accents, easy on the eyes
 
 vwindow_fg="#1d1d1d"
 vwindow_bg="#c9c9c9"
@@ -15,7 +15,7 @@ vtext_widget_fg="#1d1d1d"
 vtext_widget_bg="#e5e5e5"
 
 vselected_fg="#000000"
-vselected_bg="#9dccff"
+vselected_bg="#38E7B6"
 
 vbutton_fg="#1d1d1d"
 vbutton_bg="#d3d3d3"
@@ -23,24 +23,24 @@ vbutton_checked_bg=$vselected_bg
 vbutton_checked_fg=$vselected_fg
 
 
-vdisabled_fg="#552222"
-vdisabled_bg="#c7bebe"
+vdisabled_fg="#807a6a"
+vdisabled_bg="#c3bbaf"
 
 # Usually an automatic fg color on these backgrounds should check this value!
 
 vwarningc="#e17800"
 verrorc="#df0000"
-vsuccessc="#13d272"
+vsuccessc="#6FD213"
 
 
-vtitlebar_active_fg=$vselected_fg
-vtitlebar_active_bg="#9bb5d2"
+vtitlebar_active_fg=$vwindow_fg
+vtitlebar_active_bg="#9BDDCA"
 
 vtitlebar_backdrop_fg=$vwindow_fg
 vtitlebar_backdrop_bg=$vwindow_bg
 
-vhint_fg="#504300"
-vhint_bg="#ffffa4"
+vhint_fg="#132933"
+vhint_bg="#A4E2FF"
 
 vosd_fg=$vhint_fg
 vosd_bg=$vhint_bg

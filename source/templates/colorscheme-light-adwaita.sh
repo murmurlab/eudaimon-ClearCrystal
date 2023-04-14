@@ -1,46 +1,46 @@
 #! /bin/bash
 
-# This file contains a color scheme for ClearCrystal light
+# This file contains a color scheme for GlossyApertures theme
 # To use it, follow these steps:
 #  1. execute ./use_scheme.sh <this_file_name>
 #     (this processes templates to create some files, which are then copyied to their respective source directory) 
 #  2. go up one directory, to "source", and execute "./compile.sh light" or "./compile.sh dark" depending on whether the theme is light or dark
 
 
-# Original Skewaita: light, with grayish tones and light green accents, VERY easy on the eyes
+# Light greenyellow: light, with grayish tones and greenyellow accents, easy on the eyes
 
-vwindow_fg="#241f31"
-vwindow_bg="#a7a7a7"
-vtext_widget_fg="#241f31"
-vtext_widget_bg="#b5b5b5"
+vwindow_fg="#1d1d1d"
+vwindow_bg="#f6f5f4"
+vtext_widget_fg="#1d1d1d"
+vtext_widget_bg="#fcfcfc"
 
-vselected_fg="#d1ff96"
-vselected_bg="#456800"
+vselected_fg="#FFFFFF"
+vselected_bg="#3584e4"
 
-vbutton_fg="#241f31"
-vbutton_bg="#bcbeb9"
-vbutton_checked_bg=$vselected_bg
-vbutton_checked_fg=$vselected_fg
+vbutton_fg="#1d1d1d"
+vbutton_bg="#EEEDED"
+vbutton_checked_bg="#c4beb8"
+vbutton_checked_fg="#000000"
 
 
-vdisabled_fg="#552222"
-vdisabled_bg="#938989"
+vdisabled_fg="#807a6a"
+vdisabled_bg="#E6E0D7"
 
 # Usually an automatic fg color on these backgrounds should check this value!
 
-vwarningc="#f57900"
-verrorc="#990000"
-vsuccessc="#73d216"
+vwarningc="#e17800"
+verrorc="#df0000"
+vsuccessc="#13D2A2"
 
 
-vtitlebar_active_fg=$vselected_fg
-vtitlebar_active_bg=$vselected_bg
+vtitlebar_active_fg=$vwindow_fg
+vtitlebar_active_bg="#EEEDED"
 
 vtitlebar_backdrop_fg=$vwindow_fg
 vtitlebar_backdrop_bg=$vwindow_bg
 
-vhint_fg="#002269"
-vhint_bg="#6789b4"
+vhint_fg="#132933"
+vhint_bg="#CAD3EB"
 
 vosd_fg=$vhint_fg
 vosd_bg=$vhint_bg
