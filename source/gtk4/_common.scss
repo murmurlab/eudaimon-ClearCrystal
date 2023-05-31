@@ -39,6 +39,8 @@ image:disabled {
 %view {
   color: $text_color;
   background-color: $base_color;
+  
+  row & { background-color: unset;}
 
   &:disabled {
     color: $insensitive_fg_color;
@@ -278,7 +280,8 @@ spinner {
  ****************/
 
 %entry,
-entry {
+entry,
+.entry {
   %entry_basic, & {
     min-height: 32px;
     padding-left: 1px;
@@ -290,7 +293,7 @@ entry {
 
     @include entry(normal);
 
-    //@include focus-ring($focus-state: 'focus-within');
+    @include focus-ring($focus-state: 'focus-within');
 
     > image { // icons inside the entry
       &.left { margin-right: 6px; }
@@ -1482,6 +1485,9 @@ windowcontrols {
         &:active  {@include button(active,  $close_button_bg);}
       }
     }
+    & > image {
+    	background-color: unset; //for libadwaita
+    }
   }
 }
 
@@ -1492,7 +1498,7 @@ windowcontrols {
 %titlebar,
 headerbar,
 windowhandle {
-  padding: 0 6px;
+  padding: 0 0px;
   min-height: 46px;
   border-width: 0 0 1px;
   border-style: solid;
@@ -1585,6 +1591,7 @@ windowhandle {
 }
 
 headerbar {
+  padding: 0 6px;
   > windowhandle > box {
     &,
     > box.start,
@@ -2102,6 +2109,13 @@ menubar {
 
 @import '../common/notebook.scss';
 
+// TODO:
+// for libadwaita: taboverview 
+// tabbar, tabbox, tabboxchild, tabview, 
+// tabgrid, tabgridchild, tabthumbnail
+// (to find out: GTK_DEBUG=interactive adwaita-1-demo)
+
+
 
 /**************
  * Scrollbars *
@@ -2113,14 +2127,22 @@ scrollbar {
   $_scrollbar_transition: all 300ms $ease-out-quad;
   $_fine-tune_slider_border: $_slider_width - 3; //#3672
 
+  
   background-color: $scrollbar_bg_color;
   transition: $_scrollbar_transition;
 
+  &:not(:hover) {
+  	opacity: 0.5; //sometimes transient scrollbars appear on top of content!
+  }
   // scrollbar border
   &.top { border-bottom: 1px solid $borders_color; }
   &.bottom { border-top: 1px solid $borders_color; }
   &.left { border-right: 1px solid $borders_color; }
   &.right { border-left: 1px solid $borders_color; }
+
+  > range > trough {
+  outline-style: none; //libadwaita
+  }
 
   > range > trough > slider {
     @extend %button_basic;
@@ -2136,6 +2158,8 @@ scrollbar {
     background-color: $scrollbar_slider_color;
     transition: $_scrollbar_transition;
     @include draggable_bg_image($button_bg);
+    
+    outline-style: none; //for libadwaita
 
 
     &:hover { 
