@@ -1,7 +1,17 @@
-
+%reorderable-page {
+    @include draggable_bg_image($button_bg);
+    &, &:dir(ltr) {
+      background-position: left;
+      padding-left: 1rem;
+    }
+    &:dir(rtl) {
+      background-position: right;
+      padding-right: 1rem;
+    }
+}
 
 notebook {
-  padding: 1px;
+  //padding: 1px;
   > header {
     @extend %stackswitcher;
     //background-color: $dark_fill;
@@ -92,29 +102,21 @@ notebook {
       &:disabled { @include button(insensitive); }
     }
 
-    tabs > tab {
+    tabs > tab, %tab {
       @extend %button;
-      border-radius: 9999px;
+      border-radius: $tab_radius;
       outline-color: transparent;
       margin: 3px;
 
       &.reorderable-page {
-        @include draggable_bg_image($button_bg);
-        &, &:dir(ltr) {
-          background-position: left;
-          padding-left: 1rem;
-        }
-        &:dir(rtl) {
-          background-position: right;
-          padding-right: 1rem;
-        }
+        @extend %reorderable-page;
       }
 
       button.flat {
         //&:hover { color: currentColor; }
 
         //&, &:backdrop { color: gtkalpha(currentColor, 0.3); }
-        border-radius: 9999px;
+        border-radius: $tab_radius;
         padding: 1px;
         margin: 2px;
         //margin-top: 4px;

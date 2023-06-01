@@ -2,6 +2,19 @@
   @return unquote("alpha(#{$c},#{$a})");
 }
 
+@function gtkmix($c1,$c2,$r) {
+  $ratio: 1 -  $r / 100%; // match SCSS mix()
+  @return unquote("mix(#{$c1},#{$c2},#{$ratio})");
+}
+
+@function gtkshade($c,$s) {
+  @return unquote("shade(#{$c},#{$s})");
+}
+
+@function gtkcolor($c) {
+  @return unquote("@#{$c}");
+}
+
 // Optional compact sizes for buttons, headerbar and headerbar widgets
 $_sizevariant: 'compact'; //either 'default', or compact otherwise
 $_headerbar_height: if($_sizevariant=='default', 46px, 40px);
@@ -24,7 +37,8 @@ $button_radius: 3px;
 $window_radius: $button_radius + 3;
 $popover_radius: $button_radius + 4;
 
-$tab_radius: $button_radius;
+$tab_radius: 9999px;
+$card_radius: $button_radius + 4; //for libadwaita
 
 //added by me:
     $button_min_height: 24px;

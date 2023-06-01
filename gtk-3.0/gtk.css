@@ -751,7 +751,11 @@ popover.background separator { margin: 3px; }
 popover.background list separator { margin: 0px; }
 
 /************* Notebooks * */
-notebook { padding: 1px; }
+notebook > header tabs > tab.reorderable-page { background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
+
+notebook > header tabs > tab.reorderable-page { background-position: left; padding-left: 1rem; }
+
+notebook > header tabs > tab.reorderable-page:dir(rtl) { background-position: right; padding-right: 1rem; }
 
 notebook > header.left, notebook > header.right { border-radius: 1.5em; }
 
@@ -784,12 +788,6 @@ notebook > header > tabs > arrow:active { box-shadow: 0 0 3px 2px #769830; }
 notebook > header > tabs > arrow:disabled { color: #7b7b7b; border-color: transparent; background-color: #494949; background-image: none; text-shadow: none; -gtk-icon-shadow: none; box-shadow: 0px 1px 3px -1px rgba(0, 0, 0, 0.7); }
 
 notebook > header tabs > tab { border-radius: 9999px; outline-color: transparent; margin: 3px; }
-
-notebook > header tabs > tab.reorderable-page { background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
-
-notebook > header tabs > tab.reorderable-page, notebook > header tabs > tab.reorderable-page:dir(ltr) { background-position: left; padding-left: 1rem; }
-
-notebook > header tabs > tab.reorderable-page:dir(rtl) { background-position: right; padding-right: 1rem; }
 
 notebook > header tabs > tab button.flat { border-radius: 9999px; padding: 1px; margin: 2px; }
 

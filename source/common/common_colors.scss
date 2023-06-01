@@ -79,3 +79,23 @@ $focus_border_color: $selected_bg_color;// if($variant == 'light', transparentiz
 
 $_dot_color: $warning_color;//if($variant=='light', $selected_bg_color, lighten($selected_bg_color,15%));
 
+
+// in window decoration
+$_wm_border: if($variant=='light', transparentize(black, 0.77), transparentize(black, 0.25));
+$_wm_border_backdrop: if($variant=='light', transparentize(black, 0.82), transparentize(black, 0.25));
+
+
+
+//these are for libadwaite code included in some sass (such as tab-views)
+
+$headerbar_bg_color: $titlebar_active_bg;
+$headerbar_fg_color: $titlebar_active_fg;
+$headerbar_border_color: $alt_borders_color;
+$headerbar_backdrop_color: $titlebar_backdrop_bg;
+$accent_color: $selected_bg_color;
+$selected_color: $selected_bg_color;
+$headerbar_shade_color: if($variant == 'light', transparentize(black, .88), transparentize(black, .64));
+$selected_active_color: gtkalpha(currentColor, .19);
+$window_outline_color: $_wm_border;
+$thumbnail_bg_color: if($variant == 'light', #ffffff, #383838); //might need better integration with colors...
+$thumbnail_fg_color: if($variant == 'light', transparentize(black, .2), white); //might need better integration with colors...
