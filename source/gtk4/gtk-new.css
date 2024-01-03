@@ -1609,6 +1609,12 @@ headerbar stackswitcher, windowhandle stackswitcher, headerbar .stack-switcher, 
 
 headerbar stackswitcher > button, windowhandle stackswitcher > button, headerbar .stack-switcher > button, windowhandle .stack-switcher > button, headerbar notebook > header > button, headerbar tabbar tabbox > button, tabbar headerbar tabbox > button, windowhandle notebook > header > button, windowhandle tabbar tabbox > button, tabbar windowhandle tabbox > button { min-height: 19px; }
 
+XfdesktopIconView.view { text-shadow: 0 0 2px #323232, 0 0 2px #323232, 0 0 2px #323232; color: #EDF0F5; background-color: transparent; }
+
+XfdesktopIconView.view .rubberband { background-color: alpha(#769830,0.5); }
+
+XfdesktopIconView.view:active { text-shadow: none; color: #ffffff; background-color: alpha(#769830,0.5); }
+
 /* GTK NAMED COLORS ---------------- use responsibly! */
 /*
 widget text/foreground color */
