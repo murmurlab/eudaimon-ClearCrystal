@@ -45,12 +45,13 @@ XfdesktopIconView.view:active {
   }
 }
 
-#NautilusPathBar {
+#NautilusPathBar { //all to overwrite libadwaita
     padding: 2px;
     border: 1px solid gtkalpha(currentColor, 0.3);
     button, menubutton {
         margin: 0;
     }
+    background-color: transparent;
     > scrolledwindow {
         background-color: transparent;
         

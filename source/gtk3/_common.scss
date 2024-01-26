@@ -33,7 +33,9 @@
   outline-width: 1px;
   -gtk-outline-radius: $button-radius - 2;
 
-  -gtk-secondary-caret-color: $selected_bg_color
+  -gtk-secondary-caret-color: $selected_bg_color;
+  
+
 }
 
 
@@ -1136,6 +1138,7 @@ modelbutton.flat,
   outline-offset: -2px;
   border: 1px solid transparent;
   transition: $button_transition;
+  color: $text_color;
 
   &:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %undecorated_button;}
 
@@ -2343,6 +2346,7 @@ scrollbar {
   $_slider_width: 10px;
   $_scrollbar_transition: all 300ms $ease-out-quad;
   $_fine-tune_slider_border: $_slider_width - 3; //3672
+  opacity: 0.75;
 
   // disable steppers
   @at-root * {

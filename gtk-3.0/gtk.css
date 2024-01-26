@@ -383,7 +383,7 @@ stacksidebar row.needs-attention > label:dir(rtl), expander title.stack-switcher
 calendar.button, button:link:hover, button:link:active, button:link:checked, button:visited:hover, button:visited:active, button:visited:checked, button:link, button:visited, list row button.image-button:not(.flat), modelbutton.flat:not(:hover):not(:active):not(:checked):not(:disabled), .menuitem.button.flat:not(:hover):not(:active):not(:checked):not(:disabled) { background-color: transparent; background-image: none; border-color: transparent; box-shadow: inset 0 1px rgba(255, 255, 255, 0), 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; }
 
 /* menu buttons */
-modelbutton.flat, .menuitem.button.flat { min-height: 26px; padding-left: 5px; padding-right: 5px; border-radius: 3px; outline-offset: -2px; border: 1px solid transparent; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+modelbutton.flat, .menuitem.button.flat { min-height: 26px; padding-left: 5px; padding-right: 5px; border-radius: 3px; outline-offset: -2px; border: 1px solid transparent; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); color: #EDF0F5; }
 
 modelbutton.flat:hover, .menuitem.button.flat:hover { color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); border-color: currentColor; }
 
@@ -798,7 +798,7 @@ notebook > header tabs > tab button.flat:last-child { margin-left: 4px; margin-r
 notebook > header tabs > tab button.flat:first-child { margin-left: -4px; margin-right: 4px; }
 
 /************** Scrollbars * */
-scrollbar { background-color: #393838; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+scrollbar { opacity: 0.75; background-color: #393838; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
 * { -GtkScrollbar-has-backward-stepper: true; -GtkScrollbar-has-forward-stepper: true; }
 
@@ -1571,7 +1571,7 @@ XfdesktopIconView.view:active { text-shadow: none; color: #ffffff; background-co
 
 .nautilus-window .nautilus-list-view row { margin: 0; }
 
-#NautilusPathBar { padding: 2px; border: 1px solid alpha(currentColor,0.3); }
+#NautilusPathBar { padding: 2px; border: 1px solid alpha(currentColor,0.3); background-color: transparent; }
 
 #NautilusPathBar button, #NautilusPathBar menubutton { margin: 0; }
 

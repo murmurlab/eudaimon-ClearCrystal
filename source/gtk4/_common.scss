@@ -887,7 +887,9 @@ modelbutton.flat {
   padding-right: 5px;
   border-radius: $button_radius;
   border: 1px solid transparent;
+  color: $text_color;
   &:not(:hover):not(:active):not(:checked):not(:disabled) {@extend %undecorated_button;}
+  
 
   //&:hover { background-color: $menu_selected_color; }
   &:hover {
@@ -1892,6 +1894,7 @@ popover.background {
     $_popover_border: transparentize($fg_color,0.5); //if($variant=='light', transparentize(black, 0.77), transparentize(black, 0.25));
 
     background-color: $menu_color;
+    color: $text_color;
     background-clip: padding-box;
     border: 1px solid $_popover_border;
     box-shadow: 0 1px 2px transparentize(black, 0.7);
