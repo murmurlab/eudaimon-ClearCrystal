@@ -212,7 +212,7 @@ treeview entry.flat:focus, treeview entry:focus { border-color: #769830; }
 @keyframes needs_attention { from { background-image: -gtk-gradient(radial, center center, 0, center center, 0.01, to(#f57900), to(transparent)); }
   to { background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(#f57900), to(transparent)); } }
 
-scrollbar slider, expander title > arrow, notebook > header tabs > tab, notebook > header > tabs > arrow, treeview.view header button, modelbutton.flat arrow, button { min-height: 24px; min-width: 16px; padding: 2px 6px; border: 1px solid; border-radius: 3px; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: 1px; color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); }
+scrollbar slider, expander title > arrow, notebook > header tabs > tab, notebook > header > tabs > arrow, treeview.view header button, modelbutton.flat arrow, button { min-height: 24px; min-width: 16px; padding: 2px 6px; border: 1px solid; border-radius: 3px; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); margin: 1px; color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); }
 
 button.sidebar-button, scrollbar slider.flat:not(:hover):not(:active):not(:checked), expander title > arrow.flat:not(:hover):not(:active):not(:checked), notebook > header tabs > tab.flat:not(:hover):not(:active):not(:checked), notebook > header > tabs > arrow.flat:not(:hover):not(:active):not(:checked), modelbutton.flat arrow.flat:not(:hover):not(:active):not(:checked), button.flat:not(:hover):not(:active):not(:checked) { border-color: transparent; background-color: transparent; background-image: none; box-shadow: inset 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; }
 
@@ -383,7 +383,7 @@ stacksidebar row.needs-attention > label:dir(rtl), expander title.stack-switcher
 calendar.button, button:link:hover, button:link:active, button:link:checked, button:visited:hover, button:visited:active, button:visited:checked, button:link, button:visited, list row button.image-button:not(.flat), modelbutton.flat:not(:hover):not(:active):not(:checked):not(:disabled), .menuitem.button.flat:not(:hover):not(:active):not(:checked):not(:disabled) { background-color: transparent; background-image: none; border-color: transparent; box-shadow: inset 0 1px rgba(255, 255, 255, 0), 0 1px rgba(255, 255, 255, 0); text-shadow: none; -gtk-icon-shadow: none; }
 
 /* menu buttons */
-modelbutton.flat, .menuitem.button.flat { min-height: 26px; padding-left: 5px; padding-right: 5px; border-radius: 3px; outline-offset: -2px; border: 1px solid transparent; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+modelbutton.flat, .menuitem.button.flat { min-height: 26px; padding-left: 5px; padding-right: 5px; border-radius: 3px; outline-offset: -2px; border: 1px solid transparent; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
 modelbutton.flat:hover, .menuitem.button.flat:hover { color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); border-color: currentColor; }
 
@@ -687,7 +687,7 @@ treeview.view acceleditor > label { background-color: #769830; }
 /********* Menus * */
 menubar, .menubar { -GtkWidget-window-dragging: true; padding: 0px; }
 
-menubar > menuitem, .menubar > menuitem { min-height: 16px; padding: 4px 8px; border: 1px solid transparent; border-radius: 3px; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+menubar > menuitem, .menubar > menuitem { min-height: 16px; padding: 4px 8px; border: 1px solid transparent; border-radius: 3px; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
 menubar > menuitem menu:dir(rtl), menubar > menuitem menu:dir(ltr), .menubar > menuitem menu:dir(rtl), .menubar > menuitem menu:dir(ltr) { border-radius: 0; padding: 0; }
 
@@ -701,11 +701,11 @@ menubar .csd.popup decoration, .menubar .csd.popup decoration { border-radius: 0
 
 .background.popup { background-color: transparent; }
 
-menu, .menu, .context-menu { margin: 4px; padding: 4px 0px; background-color: #353434; border: 1px solid #595757; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+menu, .menu, .context-menu { margin: 4px; padding: 4px 0px; background-color: #353434; border: 1px solid #595757; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
 .csd menu, .csd .menu, .csd .context-menu { border: none; border-radius: 5px; }
 
-menu menuitem, .menu menuitem, .context-menu menuitem { min-height: 16px; min-width: 40px; padding: 4px 6px; text-shadow: none; border: 1px solid transparent; border-radius: 3px; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+menu menuitem, .menu menuitem, .context-menu menuitem { min-height: 16px; min-width: 40px; padding: 4px 6px; text-shadow: none; border: 1px solid transparent; border-radius: 3px; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
 menu menuitem:hover, .menu menuitem:hover, .context-menu menuitem:hover { color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); border-color: currentColor; }
 
@@ -789,6 +789,8 @@ notebook > header > tabs > arrow:disabled { color: #7b7b7b; border-color: transp
 
 notebook > header tabs > tab { border-radius: 9999px; outline-color: transparent; margin: 3px; }
 
+notebook > header tabs > tab:hover { border-color: currentColor; }
+
 notebook > header tabs > tab button.flat { border-radius: 9999px; padding: 1px; margin: 2px; }
 
 notebook > header tabs > tab button.flat:last-child { margin-left: 4px; margin-right: -4px; }
@@ -843,7 +845,7 @@ switch:checked { color: #ffffff; background-color: #61723e; text-shadow: 0 1px r
 
 switch:disabled { color: #7b7b7b; border-color: #595757; background-color: #494949; text-shadow: none; }
 
-switch slider { margin: -1px; min-width: 24px; min-height: 24px; border: 1px solid transparent; border-radius: 50%; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); -gtk-outline-radius: 20px; color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
+switch slider { margin: -1px; min-width: 24px; min-height: 24px; border: 1px solid transparent; border-radius: 50%; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); -gtk-outline-radius: 20px; color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
 switch image { color: transparent; }
 
@@ -1475,7 +1477,7 @@ button.titlebutton:backdrop { -gtk-icon-shadow: none; }
 
 /********************** Touch Copy & Paste * */
 /********************** Touch Copy & Paste * */
-cursor-handle { color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); border: 1px solid #666464; border-radius: 100%; transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: background, border, box-shadow; min-height: 18px; min-width: 10px; }
+cursor-handle { color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); border: 1px solid #666464; border-radius: 100%; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: background, border, box-shadow; min-height: 18px; min-width: 10px; }
 
 cursor-handle:hover { border-color: currentColor; }
 
@@ -1556,6 +1558,32 @@ XfdesktopIconView.view { text-shadow: 0 0 2px #323232, 0 0 2px #323232, 0 0 2px 
 XfdesktopIconView.view .rubberband { background-color: alpha(#769830,0.5); }
 
 XfdesktopIconView.view:active { text-shadow: none; color: #ffffff; background-color: alpha(#769830,0.5); }
+
+.nautilus-window .top-bar { background-color: #768556; color: #ffffff; }
+
+.nautilus-window .top-bar:backdrop { background-color: #3f3e3e; color: #EDF0F5; transition: none; }
+
+.nautilus-window .top-bar .collapse-spacing { padding: 0; }
+
+.nautilus-window .nautilus-list-view columnview, .nautilus-window .nautilus-list-view listview, .nautilus-window .nautilus-list-view cell { margin: 0; }
+
+.nautilus-window .nautilus-list-view cell { padding: 0; }
+
+.nautilus-window .nautilus-list-view row { margin: 0; }
+
+#NautilusPathBar { padding: 2px; border: 1px solid alpha(currentColor,0.3); }
+
+#NautilusPathBar button, #NautilusPathBar menubutton { margin: 0; }
+
+#NautilusPathBar > scrolledwindow { background-color: transparent; }
+
+#NautilusPathBar > scrolledwindow > viewport { padding: 2px; }
+
+#NautilusPathBar > scrolledwindow > undershoot { border-radius: 0; box-shadow: none; border: none; }
+
+headerbar { padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0; }
+
+windowhandle > box { padding: 0; }
 
 /* GTK NAMED COLORS ---------------- use responsibly! */
 /*

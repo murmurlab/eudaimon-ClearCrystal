@@ -18,3 +18,62 @@ XfdesktopIconView.view:active {
     color: $selected_fg_color;
     background-color: gtkalpha($selected_bg_color, 0.5);
 }
+
+// Nautilus improvements
+.nautilus-window {
+    .top-bar {
+    background-color: $titlebar_active_bg;
+    color: $titlebar_active_fg;
+    
+    &:backdrop {
+        background-color: $titlebar_backdrop_bg;
+        color: $titlebar_backdrop_fg;
+        transition: none;//$backdrop_transition;
+    }
+    .collapse-spacing {
+        padding: 0;
+    }
+  }
+  .nautilus-list-view {
+    columnview, listview, cell {
+            margin: 0;
+    }
+    cell {padding: 0;}
+    
+    row {margin: 0;}
+    
+  }
+}
+
+#NautilusPathBar {
+    padding: 2px;
+    border: 1px solid gtkalpha(currentColor, 0.3);
+    button, menubutton {
+        margin: 0;
+    }
+    > scrolledwindow {
+        background-color: transparent;
+        
+        > viewport {
+            padding: 2px;
+        }
+        > undershoot {
+            border-radius: 0;
+            box-shadow: none;
+            border: none;
+        }
+    }
+    
+}
+headerbar {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+
+}
+
+
+windowhandle > box {
+padding: 0;
+}

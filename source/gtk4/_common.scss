@@ -171,11 +171,17 @@ label {
 
     > selection { @extend %selected_items_disabled; }
   }
-
-  &.error {
-   color: $error_color;
-   &:disabled { color: transparentize($error_color,0.5); }
+  
+  @each $e_type, $e_color in (error, $error_color),
+                               (success, $success_color),
+                               (accent, $accent_color),
+                               (warning, $warning_color) {
+      &.#{$e_type} {
+        color: $e_color;
+            &:disabled { color: transparentize($e_color,0.5); }
+        }
   }
+
 }
 
 .dim-label {
@@ -339,6 +345,7 @@ entry,
 
     // entry error and warning style
     @each $e_type, $e_color in (error, $error_color),
+                               (success, $success_color),
                                (warning, $warning_color) {
       &.#{$e_type} {
         color: $e_color;
@@ -442,7 +449,7 @@ entry,
     }
   }
 
-  &.error { color: $error_color; }
+  //&.error { color: $error_color; }
 }
 
 treeview entry {
@@ -610,6 +617,7 @@ button {
   &.osd {
     min-width: 26px;
     min-height: 32px;
+    //border: 1px solid transparent;
 
     &.image-button {
       min-width: 30px;
@@ -617,37 +625,19 @@ button {
         margin: 4px;
         border-radius: 50%; // completely round when it is a single button
         box-shadow: 0 1px 2px transparentize(black, 0.8); // drop shadow for the only child
-      };
+      }
     }
 
     color: $osd_fg_color;
     border-radius: 5px;
 
-    @include button(osd);
-
-    border: none;
-    box-shadow: none;
-
-    &:hover {
-      @include button(osd-hover);
-
-      border: none;
-      box-shadow: none;
-    }
-
-    &:active,
-    &:checked {
-      @include button(osd-active);
-
-      border: none;
-      box-shadow: none;
-    }
   }
 
   //overlay / OSD style
   @at-root %osd_button,
-  .osd & {
-     @include button(normal, $osd_bg_color, $osd_fg_color);
+  .osd &, &.osd {
+    border: $button_border;    
+    @include button(normal, $osd_bg_color, $osd_fg_color);
 
     &:hover { @include button(hover, $osd_bg_color, $osd_fg_color); }
 
@@ -1496,8 +1486,8 @@ windowcontrols {
  * Header bars *
  ***************/
 %titlebar,
-headerbar,
-windowhandle {
+headerbar
+ {
   padding: 0 0px;
   min-height: 46px;
   border-width: 0 0 1px;
@@ -1610,8 +1600,8 @@ headerbar {
   separator:not(.sidebar),
   button,
   menubutton {
-    margin-top: 6px;
-    margin-bottom: 6px;
+    margin-top: 2px;
+    margin-bottom: 2px;
   }
 
   // Reset margins for buttons inside menubutton
@@ -1621,8 +1611,8 @@ headerbar {
   }
 
   switch {
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-top: 2px;
+    margin-bottom: 2px;
   }
 }
 
@@ -2133,9 +2123,10 @@ scrollbar {
   background-color: $scrollbar_bg_color;
   transition: $_scrollbar_transition;
 
-  &:not(:hover) {
-  	opacity: 0.5; //sometimes transient scrollbars appear on top of content!
-  }
+  //&:not(:hover) {
+  opacity: 0.5; //sometimes transient scrollbars appear on top of content! Therefore we need to let it at least be visible
+                // (controls under scrollbars are still a problem, though!)
+  //}
   // scrollbar border
   &.top { border-bottom: 1px solid $borders_color; }
   &.bottom { border-top: 1px solid $borders_color; }
@@ -2143,7 +2134,8 @@ scrollbar {
   &.right { border-left: 1px solid $borders_color; }
 
   > range > trough {
-  outline-style: none; //libadwaita
+  outline-style: none; //override libadwaita 
+  &, &:hover {margin: 2px;} //override libadwaita 
   }
 
   > range > trough > slider {
@@ -2193,13 +2185,18 @@ scrollbar {
 
   
 
-  &.horizontal > range > trough > slider {
-    min-width: $_slider_min_length;
-    
+  &.horizontal > range > trough {
+
+      > slider {
+        min-width: $_slider_min_length;
+        
+        }
   }
-  &.vertical > range > trough > slider {
-    min-height: $_slider_min_length;
-    
+  &.vertical > range > trough >  {
+
+    slider {
+        min-height: $_slider_min_length;
+    }
   }
 }
 
@@ -3925,6 +3922,23 @@ menubutton {
   }
 }
 
+/*********
+ * Cards *
+ *********/
+.card{
+    border: 1px solid transparent;
+    transition: all 500ms $ease-out-quad;
+    &.activatable {
+         // this is for indicathing which row generated a popover see https://bugzilla.gnome.org/show_bug.cgi?id=754411
+
+        &:hover { @include button(hover); }
+
+        &:active { @include button(active); }
+
+        &:disabled {@include button(disabled);}
+      }
+}
+ 
 @import '../common/undershoot.scss';
 @import '../common/stack_switcher.scss';
 @import '../common/desktops.scss';

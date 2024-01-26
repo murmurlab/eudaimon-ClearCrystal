@@ -107,7 +107,7 @@ notebook {
       border-radius: $tab_radius;
       outline-color: transparent;
       margin: 3px;
-
+      &:hover {@include button(hover);}
       &.reorderable-page {
         @extend %reorderable-page;
       }
