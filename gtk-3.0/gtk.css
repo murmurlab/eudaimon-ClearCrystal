@@ -1571,6 +1571,8 @@ XfdesktopIconView.view:active { text-shadow: none; color: #ffffff; background-co
 
 .nautilus-window .nautilus-list-view row { margin: 0; }
 
+.nautilus-window .floating-bar { background-color: rgba(32, 61, 121, 0.7); color: #66cbec; box-shadow: 0 0 0 1px alpha(#66cbec,0.3); }
+
 #NautilusPathBar { padding: 2px; border: 1px solid alpha(currentColor,0.3); background-color: transparent; }
 
 #NautilusPathBar button, #NautilusPathBar menubutton { margin: 0; }
