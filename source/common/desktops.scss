@@ -21,19 +21,7 @@ XfdesktopIconView.view:active {
 
 // Nautilus improvements
 .nautilus-window {
-    .top-bar {
-    background-color: $titlebar_active_bg;
-    color: $titlebar_active_fg;
     
-    &:backdrop {
-        background-color: $titlebar_backdrop_bg;
-        color: $titlebar_backdrop_fg;
-        transition: none;//$backdrop_transition;
-    }
-    .collapse-spacing {
-        padding: 0;
-    }
-  }
   .nautilus-list-view {
     columnview, listview, cell {
             margin: 0;
@@ -71,6 +59,8 @@ XfdesktopIconView.view:active {
     }
     
 }
+
+//headerbars fixes 
 headerbar {
     padding-top: 0;
     padding-bottom: 0;
@@ -78,7 +68,25 @@ headerbar {
     margin-bottom: 0;
 
 }
+.top-bar {
+    background-color: $titlebar_active_bg;
+    color: $titlebar_active_fg;
+    
+    &:backdrop {
+        background-color: $titlebar_backdrop_bg;
+        color: $titlebar_backdrop_fg;
+        transition: none;//$backdrop_transition;
+    }
+    .collapse-spacing {
+        padding: 0;
+    }
+  }
 
+
+//Gnome Calculator
+.history-view {
+	background-color: $base_color;
+}
 
 windowhandle > box {
 padding: 0;

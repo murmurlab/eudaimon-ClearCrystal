@@ -585,7 +585,12 @@ button {
     border-radius: $button_radius;
     transition: $button_transition;
     margin: 1px;
-
+    background-position: center;
+	background-repeat: no-repeat;
+	background-size: 0 0;
+	background-image: radial-gradient(circle closest-side, gtkalpha(currentColor, 0.4), gtkalpha(currentColor, 0.2) 90%, gtkalpha(currentColor, 0));
+	transition: background-size ease-in 0.2s;
+	
     @include button(normal);
 
     @at-root %button_basic_flat,
