@@ -574,6 +574,14 @@ treeview entry {
   }
 }
 
+%click-animation {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 0 0;
+	background-image: radial-gradient(circle closest-side, gtkalpha(currentColor, 0.2), gtkalpha(currentColor, 0.1) 90%, gtkalpha(currentColor, 0));
+	transition: background-size ease-in 0.1s;
+}
+
 %button,
 button {
   @at-root %button_basic, & {
@@ -585,11 +593,7 @@ button {
     border-radius: $button_radius;
     transition: $button_transition;
     margin: 1px;
-    background-position: center;
-	background-repeat: no-repeat;
-	background-size: 0 0;
-	background-image: radial-gradient(circle closest-side, gtkalpha(currentColor, 0.4), gtkalpha(currentColor, 0.2) 90%, gtkalpha(currentColor, 0));
-	transition: background-size ease-in 0.2s;
+	@extend %click-animation;
 	
     @include button(normal);
 
