@@ -1,4 +1,7 @@
 row {
+	@if $gtk==4 {
+		@include focus-ring();
+	}
 	transition: all 500ms $ease-out-quad;
 	border: 1px solid transparent;
 	//&:hover { transition: none; }

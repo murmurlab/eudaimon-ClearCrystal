@@ -512,7 +512,7 @@ button {
 
     @include button(normal);
 
-    //@include focus-ring();
+    @include focus-ring();
 
     &:hover, &:checked:hover, &:active:hover, &:focus, &:focus:checked {
       @include button(hover);
@@ -527,9 +527,6 @@ button {
     &:checked {
       @include button(checked);
     }
-
-
-
 
     &:disabled {
       @include button(insensitive);
@@ -3374,6 +3371,10 @@ placesview {
   }
 }
 
+.sidebar-pane {
+	background-color: mix($bg_color, $base_color, 80%);
+	color: $fg_color;
+}
 
 /*********
  * Paned *
@@ -3940,11 +3941,14 @@ menubutton {
  * Cards *
  *********/
 .card{
+	
+	background-color: transparentize($fg_color, 0.9);
+	color: $fg_color;
     border: 1px solid transparent;
     transition: all 500ms $ease-out-quad;
     &.activatable {
          // this is for indicathing which row generated a popover see https://bugzilla.gnome.org/show_bug.cgi?id=754411
-
+		@include focus-ring();
         &:hover { @include button(hover); }
 
         &:active { @include button(active); }
