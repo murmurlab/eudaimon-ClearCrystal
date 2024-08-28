@@ -1455,9 +1455,9 @@ tooltip.csd decoration { border-radius: 5px; box-shadow: 0 3px 4px rgba(0, 0, 0,
 
 messagedialog.csd decoration { border-radius: 6px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.65); }
 
-.solid-csd decoration { /* margin: 0; padding: 4px; background-color: $borders_color; border: solid 1px $borders_color; border-radius: 0; box-shadow: inset 0 0 0 3px $headerbar_color, inset 0 1px $top_hilight, 0 3px 5px transparentize(black, 0.3); &:backdrop { box-shadow: inset 0 0 0 3px $backdrop_bg_color, inset 0 1px $top_hilight, 0 3px 5px transparentize(black, 0.3); } */ padding: 4px; border: 1px solid rgba(0, 0, 0, 0.75); background-color: #3f3e3e; box-shadow: none; }
+.solid-csd decoration { padding: 4px; border: 1px solid rgba(0, 0, 0, 0.75); background-color: #768556; box-shadow: none; }
 
-.solid-csd decoration:backdrop { border-color: rgba(0, 0, 0, 0.75); }
+.solid-csd decoration:backdrop { background-color: #3f3e3e; border-color: rgba(0, 0, 0, 0.75); }
 
 button.titlebutton:not(.appmenu) { padding: 5px; margin: 0 2px; min-width: 0; min-height: 0; }
 
