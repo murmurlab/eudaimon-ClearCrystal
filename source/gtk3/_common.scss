@@ -3995,8 +3995,12 @@ decoration {
 
   // server-side decorations as used by mutter
   // just doing borders, wm draws actual shadows
-  .ssd & { box-shadow: 0 0 0 1px $_wm_border; }
-  .ssd &:backdrop { box-shadow: 0 0 0 1px $_wm_border_backdrop; }
+  .ssd &, :not(.csd) & {
+  	box-shadow: 0 0 0 1px $_wm_border;
+  	&:backdrop {
+  		box-shadow: 0 0 0 1px $_wm_border_backdrop;
+  	}
+  }
 
   .csd.popup & {
     border-radius: $menu_radius;
