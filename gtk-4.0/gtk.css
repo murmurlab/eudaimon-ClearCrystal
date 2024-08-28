@@ -652,9 +652,11 @@ columnview.view.expander:selected:hover, treeview.view.expander:selected:hover {
 
 columnview.view.expander:checked, treeview.view.expander:checked { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); }
 
-columnview.view.progressbar, treeview.view.progressbar { background-color: #769830; background-image: image(#769830); box-shadow: none; }
+columnview.view.progressbar, treeview.view.progressbar { color: #ffffff; background-color: #769830; background-image: image(#769830); box-shadow: none; }
 
-columnview.view.progressbar:selected:focus, columnview.view.progressbar:selected, treeview.view.progressbar:selected:focus, treeview.view.progressbar:selected { box-shadow: inset 0 1px rgba(255, 255, 255, 0.05); background-image: image(#323232); }
+columnview.view.progressbar:selected:focus, columnview.view.progressbar:selected, treeview.view.progressbar:selected:focus, treeview.view.progressbar:selected { box-shadow: inset 0 0 0 1px alpha(#ffffff,0.5); }
+
+columnview.view.progressbar:disabled, treeview.view.progressbar:disabled { color: #7b7b7b; background-color: #626262; }
 
 columnview.view.trough, treeview.view.trough { background-color: rgba(237, 240, 245, 0.1); }
 
@@ -1186,7 +1188,7 @@ levelbar > trough > block { border: 1px solid; }
 
 levelbar > trough > block.low { border-color: #f57900; background-color: #f57900; }
 
-levelbar > trough > block.high, levelbar > trough > block:not(.empty) { border-color: #85ab36; background-color: #769830; }
+levelbar > trough > block.high, levelbar > trough > block:not(.empty):not(.full):not(.high):not(.low) { border-color: #85ab36; background-color: #769830; }
 
 levelbar > trough > block.full { border-color: #33d17a; background-color: #33d17a; }
 

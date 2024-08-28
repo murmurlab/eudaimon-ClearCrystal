@@ -666,11 +666,11 @@ treeview.view.expander:checked { -gtk-icon-source: -gtk-icontheme("pan-down-symb
 
 treeview.view.expander:backdrop { color: #79797c; }
 
-treeview.view.progressbar { background-color: #769830; background-image: image(#769830); box-shadow: none; }
+treeview.view.progressbar { color: #ffffff; background-color: #769830; background-image: image(#769830); box-shadow: none; }
 
-treeview.view.progressbar:selected:focus, treeview.view.progressbar:selected { box-shadow: inset 0 1px rgba(255, 255, 255, 0.05); background-image: image(#323232); }
+treeview.view.progressbar:selected:focus, treeview.view.progressbar:selected { box-shadow: inset 0 0 0 1px alpha(#ffffff,0.5); }
 
-treeview.view.progressbar:selected:focus:backdrop, treeview.view.progressbar:selected:backdrop { background-color: #353535; }
+treeview.view.progressbar:disabled { color: #7b7b7b; background-color: #626262; }
 
 treeview.view.trough { background-color: rgba(237, 240, 245, 0.1); }
 
@@ -1114,7 +1114,7 @@ levelbar > trough > block { border: 1px solid; }
 
 levelbar > trough > block.low { border-color: #f57900; background-color: #f57900; }
 
-levelbar > trough > block.high, levelbar > trough > block:not(.empty) { border-color: #85ab36; background-color: #769830; }
+levelbar > trough > block.high, levelbar > trough > block:not(.empty):not(.full):not(.high):not(.low) { border-color: #85ab36; background-color: #769830; }
 
 levelbar > trough > block.full { border-color: #33d17a; background-color: #33d17a; }
 

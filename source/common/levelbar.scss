@@ -68,8 +68,8 @@ levelbar {
       background-color: $warning_color;
     }
 
-    &.high,
-    &:not(.empty) {
+
+    &.high, &:not(.empty):not(.full):not(.high):not(.low) {
       border-color: $progress_border_color;
       background-color: $progress_bg_color;
     }
