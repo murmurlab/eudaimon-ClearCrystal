@@ -1,11 +1,10 @@
 /* XPM */
-
-static char* left_active_xpm[] = {
-
-"5 1 1 1",
-
-". c #123456 s active_color_1",
-
-"....."
-
-};
+static char * left_active_xpm[] = {
+"4 4 3 1",
+" 	c None",
+".	c #0A4ABA s active_color_1",
+"+	c #ffffff s active_text_color",
+"+...",
+"+...",
+"+...",
+"+..."};

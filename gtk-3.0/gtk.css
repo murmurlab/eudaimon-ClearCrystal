@@ -1435,31 +1435,31 @@ colorchooser .popover.osd { border-radius: 5px; }
 .content-view:backdrop { background-color: #2d2c2c; }
 
 /********************** Window Decorations * */
-decoration { border-radius: 6px 6px 0 0; border-width: 0px; box-shadow: 0 3px 9px 1px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.75); margin: 10px; }
+decoration { border-radius: 6px 6px 0 0; border-width: 0px; box-shadow: 0 3px 9px 1px rgba(0, 0, 0, 0.5), 0 0 0 1px currentColor; margin: 10px; }
 
-decoration:backdrop { box-shadow: 0 3px 9px 1px transparent, 0 2px 6px 2px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.75); transition: 200ms ease-out; }
+decoration:backdrop { box-shadow: 0 3px 9px 1px transparent, 0 2px 6px 2px rgba(0, 0, 0, 0.2), 0 0 0 1px alpha(currentColor,0.75); transition: 200ms ease-out; }
 
 .maximized decoration, .fullscreen decoration { border-radius: 0; box-shadow: none; }
 
-.tiled decoration, .tiled-top decoration, .tiled-right decoration, .tiled-bottom decoration, .tiled-left decoration { border-radius: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75), 0 2px 6px 2px rgba(0, 0, 0, 0.7), 0 0 0 20px transparent; }
+.tiled decoration, .tiled-top decoration, .tiled-right decoration, .tiled-bottom decoration, .tiled-left decoration { border-radius: 0; box-shadow: 0 0 0 1px alpha(currentColor,0.75), 0 2px 6px 2px rgba(0, 0, 0, 0.7), 0 0 0 20px transparent; }
 
-.tiled decoration:backdrop, .tiled-top decoration:backdrop, .tiled-right decoration:backdrop, .tiled-bottom decoration:backdrop, .tiled-left decoration:backdrop { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75), 0 2px 6px 2px rgba(0, 0, 0, 0.4), 0 0 0 20px transparent; }
+.tiled decoration:backdrop, .tiled-top decoration:backdrop, .tiled-right decoration:backdrop, .tiled-bottom decoration:backdrop, .tiled-left decoration:backdrop { box-shadow: 0 0 0 1px alpha(currentColor,0.75), 0 2px 6px 2px rgba(0, 0, 0, 0.4), 0 0 0 20px transparent; }
 
 .popup decoration { box-shadow: none; }
 
-.ssd decoration, :not(.csd) decoration { box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.75); }
+.ssd decoration, :not(.csd) decoration { box-shadow: 0 0 0 2px currentColor; }
 
-.ssd decoration:backdrop, :not(.csd) decoration:backdrop { box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.75); }
+.ssd decoration:backdrop, :not(.csd) decoration:backdrop { box-shadow: 0 0 0 2px alpha(currentColor,0.75); }
 
-.csd.popup decoration { border-radius: 5px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.65); }
+.csd.popup decoration { border-radius: 5px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2), 0 0 0 1px currentColor; }
 
 tooltip.csd decoration { border-radius: 5px; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.7); }
 
-messagedialog.csd decoration { border-radius: 6px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.65); }
+messagedialog.csd decoration { border-radius: 6px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2), 0 0 0 1px currentColor; }
 
-.solid-csd decoration { padding: 4px; border: 1px solid rgba(0, 0, 0, 0.75); background-color: #768556; box-shadow: none; }
+.solid-csd decoration { padding: 4px; border: 1px solid currentColor; background-color: #768556; box-shadow: none; }
 
-.solid-csd decoration:backdrop { background-color: #3f3e3e; border-color: rgba(0, 0, 0, 0.75); }
+.solid-csd decoration:backdrop { background-color: #3f3e3e; border-color: alpha(currentColor,0.75); }
 
 button.titlebutton:not(.appmenu) { padding: 5px; margin: 0 2px; min-width: 0; min-height: 0; }
 

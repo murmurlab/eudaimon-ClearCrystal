@@ -871,7 +871,7 @@ tabthumbnail .needs-attention > widget { background: #769830; min-width: 12px; m
 
 tabthumbnail .card { background: none; color: inherit; }
 
-tabthumbnail .card picture { outline: 1px solid rgba(0, 0, 0, 0.75); outline-offset: -1px; border-radius: 7px; }
+tabthumbnail .card picture { outline: 1px solid currentColor; outline-offset: -1px; border-radius: 7px; }
 
 tabthumbnail.pinned .card { background-color: #383838; color: white; }
 
@@ -1525,13 +1525,13 @@ colorchooser .popover.osd { border-radius: 5px; }
 /********************** Window Decorations * */
 window { border-width: 0px; }
 
-window.csd { box-shadow: 0 3px 9px 1px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.75); margin: 0px; border-radius: 6px 6px 0 0; }
+window.csd { box-shadow: 0 3px 9px 1px rgba(0, 0, 0, 0.5), 0 0 0 1px currentColor; margin: 0px; border-radius: 6px 6px 0 0; }
 
-window.csd:backdrop { box-shadow: 0 3px 9px 1px transparent, 0 2px 6px 2px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.75); transition: 200ms ease-out; }
+window.csd:backdrop { box-shadow: 0 3px 9px 1px transparent, 0 2px 6px 2px rgba(0, 0, 0, 0.2), 0 0 0 1px alpha(currentColor,0.75); transition: 200ms ease-out; }
 
-window.csd.popup { border-radius: 5px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.65); }
+window.csd.popup { border-radius: 5px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5), 0 0 0 1px currentColor; }
 
-window.csd.dialog.message, window.csd sheet { border-radius: 6px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.65); }
+window.csd.dialog.message, window.csd sheet { border-radius: 6px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5), 0 0 0 1px currentColor; }
 
 window.solid-csd, window.solid-csd.dialog.message, window.solid-csd sheet { margin: 0; padding: 4px; border: solid 1px #595757; border-radius: 0; box-shadow: inset 0 0 0 4px #595757, inset 0 0 0 3px #373636, inset 0 1px rgba(237, 240, 245, 0.07), 0 3px 5px rgba(0, 0, 0, 0.7); }
 
@@ -1539,13 +1539,13 @@ window.solid-csd:backdrop, window.solid-csd.dialog.message:backdrop, window.soli
 
 window.maximized, window.fullscreen { border-radius: 0; box-shadow: none; }
 
-window.tiled, window.tiled-top, window.tiled-left, window.tiled-right, window.tiled-bottom { border-radius: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75), 0 2px 6px 2px rgba(0, 0, 0, 0.7), 0 0 0 20px transparent; }
+window.tiled, window.tiled-top, window.tiled-left, window.tiled-right, window.tiled-bottom { border-radius: 0; box-shadow: 0 0 0 1px currentColor, 0 2px 6px 2px rgba(0, 0, 0, 0.7), 0 0 0 20px transparent; }
 
-window.tiled:backdrop, window.tiled-top:backdrop, window.tiled-left:backdrop, window.tiled-right:backdrop, window.tiled-bottom:backdrop { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75), 0 2px 6px 2px rgba(0, 0, 0, 0.4), 0 0 0 20px transparent; }
+window.tiled:backdrop, window.tiled-top:backdrop, window.tiled-left:backdrop, window.tiled-right:backdrop, window.tiled-bottom:backdrop { box-shadow: 0 0 0 1px alpha(currentColor,0.75), 0 2px 6px 2px rgba(0, 0, 0, 0.4), 0 0 0 20px transparent; }
 
 window.popup { box-shadow: none; }
 
-window.ssd { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75); }
+window.ssd { box-shadow: 0 0 0 1px currentColor; }
 
 tooltip.csd { border-radius: 5px; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.7); }
 
