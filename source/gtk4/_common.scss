@@ -791,20 +791,13 @@ button {
   animation: needs_attention 150ms ease-in;
 
   background-image: radial-gradient(farthest-side, $_dot_color 96%, transparentize($_dot_color,1 ));
-  background-size: 6px 6px, 6px 6px;
+  background-size: 6px 6px;
   background-repeat: no-repeat;
 
-  @if $variant == 'light' { background-position: right 3px, right 4px; }
+  background-position: right 3px;
 
-  @else { background-position: right 3px, right 2px; }
-
-  &:backdrop { background-size: 6px 6px, 0 0;}
-
-  &:dir(rtl) {
-    @if $variant == 'light' { background-position: left 3px, left 4px; }
-
-    @else { background-position: left 3px, left 2px; }
-  }
+ 
+  &:dir(rtl) { background-position: left 3px }
 }
 
 
@@ -2263,7 +2256,7 @@ switch {
   &:checked > slider { @include button(checked); }
 
   &:disabled > slider { @include button(insensitive); }
-
+  &:disabled:checked > slider { @include button(insensitive-active); }
 
   row:selected & {
     outline-color: $alt_focus_border_color;
@@ -2560,9 +2553,9 @@ scale {
     border-radius: 100%;
     @include draggable_bg_image($button_bg);
 
-    &:hover { @include button(hover); }
+    &:hover { @include button(hover); @include draggable_bg_image($button_bg);}
 
-    &:active { @include button(active); }
+    &:active { @include button(active); @include draggable_bg_image($button_bg);}
 
     &:disabled { @include button(insensitive); }
 

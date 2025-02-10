@@ -348,7 +348,7 @@ expander title > arrow.circular label, notebook > header tabs > tab.circular lab
 
 expander title > arrow.radio, notebook > header tabs > tab.radio, notebook > header > tabs > arrow.radio, treeview.view header button.radio, modelbutton.flat arrow.radio, button.radio { border-radius: 9999px; }
 
-stacksidebar row.needs-attention > label, expander title.stack-switcher > arrow.needs-attention > label, notebook > header tabs.stack-switcher > tab.needs-attention > label, notebook > header > tabs.stack-switcher > arrow.needs-attention > label, treeview.view header .stack-switcher > button.needs-attention > label, modelbutton.flat .stack-switcher > arrow.needs-attention > label, expander title.stack-switcher > arrow.needs-attention > image, notebook > header tabs.stack-switcher > tab.needs-attention > image, notebook > header > tabs.stack-switcher > arrow.needs-attention > image, treeview.view header .stack-switcher > button.needs-attention > image, modelbutton.flat .stack-switcher > arrow.needs-attention > image, .stack-switcher > button.needs-attention > label, .stack-switcher > button.needs-attention > image { animation: needs_attention 150ms ease-in; background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(#f57900), to(transparent)), -gtk-gradient(radial, center center, 0, center center, 0.45, to(rgba(0, 0, 0, 0.803922)), to(transparent)); background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; background-position: right 3px, right 2px; }
+stacksidebar row.needs-attention > label, expander title.stack-switcher > arrow.needs-attention > label, notebook > header tabs.stack-switcher > tab.needs-attention > label, notebook > header > tabs.stack-switcher > arrow.needs-attention > label, treeview.view header .stack-switcher > button.needs-attention > label, modelbutton.flat .stack-switcher > arrow.needs-attention > label, expander title.stack-switcher > arrow.needs-attention > image, notebook > header tabs.stack-switcher > tab.needs-attention > image, notebook > header > tabs.stack-switcher > arrow.needs-attention > image, treeview.view header .stack-switcher > button.needs-attention > image, modelbutton.flat .stack-switcher > arrow.needs-attention > image, .stack-switcher > button.needs-attention > label, .stack-switcher > button.needs-attention > image { animation: needs_attention 150ms ease-in; background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(#f57900), to(transparent)); background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; background-position: right 3px, right 2px; }
 
 stacksidebar row.needs-attention > label:backdrop, expander title.stack-switcher > arrow.needs-attention > label:backdrop, notebook > header tabs.stack-switcher > tab.needs-attention > label:backdrop, notebook > header > tabs.stack-switcher > arrow.needs-attention > label:backdrop, modelbutton.flat .stack-switcher > arrow.needs-attention > label:backdrop, expander title.stack-switcher > arrow.needs-attention > image:backdrop, notebook > header tabs.stack-switcher > tab.needs-attention > image:backdrop, notebook > header > tabs.stack-switcher > arrow.needs-attention > image:backdrop, modelbutton.flat .stack-switcher > arrow.needs-attention > image:backdrop, .stack-switcher > button.needs-attention > label:backdrop, .stack-switcher > button.needs-attention > image:backdrop { background-size: 6px 6px, 0 0; }
 
@@ -816,13 +816,13 @@ scrollbar:backdrop { background-color: #373636; border-color: #545252; transitio
 
 scrollbar slider { padding: 0; min-width: 10px; min-height: 10px; margin: 0px; border-radius: 9999px; background-clip: padding-box; background-color: #585858; transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
-scrollbar slider:hover { background-color: #677844; color: #a1a1a1; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
+scrollbar slider:hover, scrollbar slider:focus { background-color: #677844; color: #a1a1a1; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
 scrollbar slider:hover:active, scrollbar slider:active { background-color: #94bf3c; color: #828282; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
 scrollbar slider:disabled { background-color: transparent; }
 
-scrollbar.fine-tune slider, scrollbar.fine-tune slider:hover, scrollbar.fine-tune slider:active { background-color: #203d79; }
+scrollbar.fine-tune slider, scrollbar.fine-tune slider:hover, scrollbar.fine-tune slider:active { background-color: #203d79; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
 scrollbar.horizontal slider { min-width: 40px; }
 
@@ -855,7 +855,9 @@ switch:hover > slider, switch:hover:checked slider { border-color: currentColor;
 
 switch:checked > slider { color: #ffffff; background-color: #769830; border-color: transparent; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); }
 
-switch:disabled slider { color: #7b7b7b; border-color: transparent; background-color: #494949; background-image: none; text-shadow: none; -gtk-icon-shadow: none; box-shadow: 0px 1px 3px -1px rgba(0, 0, 0, 0.7); }
+switch:disabled > slider { color: #7b7b7b; border-color: transparent; background-color: #494949; background-image: none; text-shadow: none; -gtk-icon-shadow: none; box-shadow: 0px 1px 3px -1px rgba(0, 0, 0, 0.7); }
+
+switch:disabled:checked > slider { color: #7b7b7b; background-color: #525944; border-color: transparent; text-shadow: none; -gtk-icon-shadow: none; box-shadow: 0px 1px 3px -1px rgba(0, 0, 0, 0.7); }
 
 /************************* Check and Radio items * */
 .view.content-view.check:not(list), iconview.content-view.check:not(list), .content-view:not(list) check { margin: 4px; min-width: 32px; min-height: 32px; color: transparent; background-color: #769830; border-radius: 5px; background-image: none; transition: 200ms; box-shadow: none; border-width: 0; -gtk-icon-source: none; -gtk-icon-shadow: none; }
@@ -997,9 +999,9 @@ scale fill:disabled:backdrop, scale fill:disabled { border-color: transparent; b
 
 scale slider { min-height: 18px; min-width: 18px; margin: -9px; color: #EDF0F5; background-color: #585858; border-color: transparent; outline-color: #769830; box-shadow: 0px 1px 3px 0 rgba(0, 0, 0, 0.7); border-width: 1px; border-style: solid; border-radius: 100%; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
-scale slider:hover { border-color: currentColor; }
+scale slider:hover { border-color: currentColor; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
-scale slider:active { background-size: 500% 500%; transition: background-size 0; }
+scale slider:active { background-size: 500% 500%; transition: background-size 0; background-image: url("assets/draggable-white.svg"); background-position: center; background-repeat: no-repeat; background-size: 0.7rem; }
 
 scale slider:disabled { color: #7b7b7b; border-color: transparent; background-color: #494949; background-image: none; text-shadow: none; -gtk-icon-shadow: none; box-shadow: 0px 1px 3px -1px rgba(0, 0, 0, 0.7); }
 
