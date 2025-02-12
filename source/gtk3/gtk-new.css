@@ -793,7 +793,7 @@ notebook > header tabs > tab { border-radius: 9999px; outline-color: transparent
 
 notebook > header tabs > tab:hover { border-color: currentColor; }
 
-notebook > header tabs > tab button.flat { border-radius: 9999px; padding: 1px; margin: 2px; }
+notebook > header tabs > tab button.flat { border-radius: 9999px; padding: 1px; margin: 0 2px; min-width: 1em; min-height: 1em; }
 
 notebook > header tabs > tab button.flat:last-child { margin-left: 4px; margin-right: -4px; }
 

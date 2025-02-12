@@ -118,12 +118,12 @@ notebook {
         //&, &:backdrop { color: gtkalpha(currentColor, 0.3); }
         border-radius: $tab_radius;
         padding: 1px;
-        margin: 2px;
+        margin: 0 2px;
         //margin-top: 4px;
         //margin-bottom: 4px;
         //// FIXME: generalize .small-button?
-        //min-width: 20px;
-        //min-height: 20px;
+        min-width: 1em;
+        min-height: 1em;
 
         &:last-child {
           margin-left: 4px;
