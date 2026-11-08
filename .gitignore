@@ -1,1 +1,24 @@
+# Editor & OS temporary files
 *.kate-swp
+*.swp
+*.swo
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# Sass cache & sourcemaps
+.sass-cache/
+*.css.map
+
+# Build / template intermediate artifacts & generated theme outputs
+build/
+dist/
+ClearCrystal-*/
+source/templates/*.processed
+source/common/_theme_colors.scss
+source/gtk3/gtk-new.css
+source/gtk4/gtk-new.css
+gtk-2.0/
+gtk-3.0/
+gtk-4.0/

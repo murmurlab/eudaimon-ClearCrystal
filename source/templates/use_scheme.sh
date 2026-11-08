@@ -5,8 +5,9 @@ set -e
 
 usage () {
     echo -e "\nUsage:"
-    echo -e $(basename "$0") "name_of_color_scheme_file.sh\n"
+    echo -e $(basename "$0") "name_of_color_scheme_file.sh [build_dir]\n"
     echo -e "Changes current color scheme for Skewaita, using the specified color scheme bash file."
+    echo -e "Outputs processed files into build_dir (default: ../../build)."
     echo -e "After this step, you need to rebuild the theme:"
     echo -e 'go up one directory, to "source", and execute "./compile.sh light" or "./compile.sh dark" depending on whether the theme is light or dark\n'
 }
@@ -14,13 +15,14 @@ usage () {
 
 # Check for correct parameters and the existence of color scheme file
 
-if [[ $# -ne 1 ]]
+if [[ $# -lt 1 || $# -gt 2 ]]
 then
 	usage
 	exit 1
 fi
 
 filename=$1
+build_dir="${2:-../../build}"
 
 # if color scheme filename provided does not include .sh extension, add it
 [[ "$filename" == *.sh ]] || filename="$filename.sh"
@@ -30,9 +32,9 @@ echo -e "\nReading color scheme from file '$filename'\n"
 
 source $filename
 
-# envsubst <_theme_colors.scss >theme_colors_.scss.processed # not working!
+mkdir -p "$build_dir/templates" "$build_dir/common" "$build_dir/gtk-2.0"
 
-echo "New color scheme read; processing template files..."
+echo "New color scheme read; processing template files into '$build_dir'..."
 
 for FILE in "_theme_colors.scss" "gtkrc" ; do
 	echo "   processing $FILE..."
@@ -43,13 +45,13 @@ for FILE in "_theme_colors.scss" "gtkrc" ; do
         	line=${line//$LHS/$RHS}
     	done
     	echo "$line" 
-	done < "$FILE" > "$FILE.processed"
+	done < "$FILE" > "$build_dir/templates/$FILE.processed"
 done
 
-echo "Done; copying processed files"
+echo "Done; copying processed files to '$build_dir'"
 
-cp _theme_colors.scss.processed ../common/_theme_colors.scss
-cp gtkrc.processed ../../gtk-2.0/gtkrc
+cp "$build_dir/templates/_theme_colors.scss.processed" "$build_dir/common/_theme_colors.scss"
+cp "$build_dir/templates/gtkrc.processed" "$build_dir/gtk-2.0/gtkrc"
 echo -e "\nSUCCESS\n"
 echo "Now you need to rebuild the theme:"
 echo -e 'go up one directory, to "source", and execute "./compile.sh light" or "./compile.sh dark" depending on whether the theme is light or dark\n'

@@ -190,7 +190,7 @@ label {
   }
 
   &:backdrop {
-    selection { @extend %selected_items_backdrop; }
+    selection { @extend %selected_items_backdrop !optional; }
   }
 
   &.error {
